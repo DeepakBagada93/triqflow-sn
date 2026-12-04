@@ -27,8 +27,8 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
-      - name: Install Composer dependencies (production)
-        run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
+      - name: Install Composer dependencies (including dev for tests)
+        run: composer install --prefer-dist --no-interaction
 
       - name: Install NPM dependencies and build Vite assets
         run: |
@@ -36,7 +36,14 @@ jobs:
           npm run build
 
       - name: Run test suite
-        run: php artisan test --compact
+        run: |
+          cp .env.example .env
+          php artisan key:generate --ansi
+          php artisan test --compact
+          rm -f .env
+
+      - name: Prune dev dependencies for production deploy
+        run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
 
       - name: Setup SSH key
         uses: webfactory/ssh-agent@v0.9.0
@@ -54,20 +61,27 @@ jobs:
             -e "ssh -p ${{ secrets.HOSTINGER_SSH_PORT || 65002 }}" \
             --exclude='.git' \
             --exclude='.github' \
+            --exclude='.agents' \
             --exclude='.env' \
             --exclude='node_modules' \
-            --exclude='storage/*' \
+            --exclude='tests' \
+            --exclude='storage/logs/*' \
+            --exclude='storage/framework/*' \
+            --exclude='storage/app/public/*' \
             --exclude='bootstrap/cache/*.php' \
             ./ "${{ secrets.HOSTINGER_SSH_USER }}@${{ secrets.HOSTINGER_SSH_HOST }}:${{ secrets.HOSTINGER_DEPLOY_PATH }}"
 
       - name: Run remote Laravel migrations and caches
         run: |
-          ssh -p "${{ secrets.HOSTINGER_SSH_PORT || 65002 }}" "${{ secrets.HOSTINGER_SSH_USER }}@${{ secrets.HOSTINGER_SSH_HOST }}" << 'EOF'
-            cd "${{ secrets.HOSTINGER_DEPLOY_PATH }}"
-            mkdir -p storage/framework/{cache,sessions,views} storage/logs storage/app/private storage/app/public
+          ssh -p "${{ secrets.HOSTINGER_SSH_PORT || 65002 }}" "${{ secrets.HOSTINGER_SSH_USER }}@${{ secrets.HOSTINGER_SSH_HOST }}" << EOF
+            set -e
+            DEPLOY_DIR=${{ secrets.HOSTINGER_DEPLOY_PATH }}
+            cd "\$DEPLOY_DIR"
+            mkdir -p storage/framework/{cache,sessions,views} storage/logs storage/app/private/products storage/app/public
             php artisan migrate --force --no-interaction
             php artisan storage:link || true
             php artisan optimize:clear
             php artisan optimize
+            php artisan filament:optimize || true
             php artisan queue:restart || true
           EOF
