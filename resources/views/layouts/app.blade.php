@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#171412">
         <meta name="referrer" content="strict-origin-when-cross-origin">
+        <meta name="google-site-verification" content="wxYiHe7yFArFu_DuX_IkrsznGy6OEIkV6nswFQqKU1M" />
         <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
         <link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}">
 
