@@ -48,10 +48,10 @@
             </div>
 
             <div class="border border-rule bg-white p-6">
-                <p class="kicker text-accent">03 · Payouts</p>
-                <h2 class="mt-2 font-display text-2xl leading-tight">INR &amp; USD ready</h2>
+                <p class="kicker text-accent">03 · Distribution</p>
+                <h2 class="mt-2 font-display text-2xl leading-tight">Free &amp; instant delivery</h2>
                 <p class="mt-3 text-sm leading-relaxed text-ink-soft">
-                    80/20 creator-first split. Buyers pay in INR (UPI / Razorpay) or USD (Stripe), with 15-minute signed file delivery.
+                    Approved skills, workflows, and agent packs ship free with instant email delivery and signed ZIP downloads.
                 </p>
             </div>
         </div>

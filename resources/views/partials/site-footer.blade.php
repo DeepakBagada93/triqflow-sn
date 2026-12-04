@@ -69,7 +69,6 @@
             </p>
 
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 uppercase tracking-[0.16em]">
-                <span>Razorpay &middot; UPI &middot; Stripe</span>
                 <a href="{{ route('feed') }}" class="transition hover:text-white">RSS</a>
                 <a href="{{ route('sitemap') }}" class="transition hover:text-white">Sitemap</a>
                 <a href="{{ route('llms') }}" class="transition hover:text-white">llms.txt</a>
