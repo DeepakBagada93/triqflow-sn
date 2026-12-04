@@ -1,0 +1,12 @@
+User-agent: *
+Disallow: /admin
+Disallow: /orders
+Disallow: /download
+Disallow: /saved
+Disallow: /search
+Disallow: /login
+Disallow: /register
+Disallow: /api
+Disallow: /checkout
+
+Sitemap: https://triqflow.com/sitemap.xml
