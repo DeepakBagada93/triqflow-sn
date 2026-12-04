@@ -21,7 +21,25 @@ Every weekly cycle must feed the 5 core pillars (plus cross-pillar `tutorials`):
 
 ---
 
-## 1. Content Types & TriqFlow Data Model
+## 1. Live MySQL Database Storage & Trending Topic Discovery
+
+### Database-First Storage (MySQL / Filament — Zero Static Content Files)
+- **All content lives in MySQL** (`posts` and `listings` tables—production `u775719140_triqflow` on Hostinger, managed via `/admin` Filament or Eloquent/tinker over SSH).
+- Never store articles as static Blade/Markdown files, and never push routine git commits just to publish a new article (keeps CI/CD clean and indexing stable).
+- Always query existing `posts` (`slug`, `title`, `pillar`) and `listings` (`slug`, `title`) in the database before creating a new topic to prevent duplicate slugs or keyword cannibalization.
+
+### Stage 0 — Trending & High-CTR Topic Discovery (Mandatory Before Writing)
+Every article or free digital product must target **active, high-trending, high-search-demand topics**—never generic evergreen filler:
+1. **Primary Trend Sources to Check First:**
+   - **Official Releases & Changelogs:** Anthropic, OpenAI, Google Gemini, Meta Llama, Groq, OpenRouter, n8n, LangGraph, and Model Context Protocol (MCP) GitHub releases.
+   - **Developer Pulse:** GitHub Trending (`ai-agents`, `mcp-server`, `n8n-workflows`), Hacker News front page, and practitioner discussions (`r/LocalLLaMA`, `r/n8n`, `r/AI_Agents`).
+   - **High-CTR Formats:** Head-to-head engineering comparisons (`X vs Y` latency/cost/DX), breaking infrastructure shifts, production failure teardowns, and reproducible benchmarks.
+2. **Topic Scoring Gate (Pick Only High-Trending Winners):**
+   - Score each candidate topic (`1–10`) on: **Trend Velocity** (happening now / rising search), **Practical Implementation Value** (can we ship code, SQL, or a free `.zip`?), and **Pillar Fit** (`ai-news`, `ai-agents`, `automation`, `developer-tools`, `research`, `tutorials`). Only write topics scoring `>= 7/10`.
+
+---
+
+## 2. Content Types & TriqFlow Data Model
 
 ### Editorial Articles (`App\Models\Post` -> `/{section}/{slug}`)
 Choose the exact `pillar`, `section` (`Post::SECTIONS`), and `kind` (`Post::KINDS`):
@@ -56,7 +74,7 @@ Whether it is an **AI Agent**, **n8n/Make Workflow**, **MCP Server**, or **Skill
 
 ---
 
-## 2. High-E-E-A-T Authorship (`deepakbagada.in`)
+## 3. High-E-E-A-T Authorship (`deepakbagada.in`)
 
 Every article must carry verifiable practitioner authority—never anonymous or generic AI-sounding copy:
 
@@ -86,7 +104,7 @@ Reject and rewrite any draft containing:
 
 ---
 
-## 3. Dwell Time & Reader Retention Engineering
+## 4. Dwell Time & Reader Retention Engineering
 
 High dwell time and low bounce rate signal real reader satisfaction to search engines. Every article must be structured to hold attention from first scroll to final CTA:
 
@@ -111,7 +129,7 @@ High dwell time and low bounce rate signal real reader satisfaction to search en
 
 ---
 
-## 4. Technical SEO, AEO & GEO Optimization
+## 5. Technical SEO, AEO & GEO Optimization
 
 - **SEO + CTR Meta Title Formula (`title` — 50–60 chars):**
   - Front-load the exact target keyword + concrete engineering angle (comparison, architecture, cost, or step-by-step outcome).
@@ -138,7 +156,7 @@ High dwell time and low bounce rate signal real reader satisfaction to search en
 
 ---
 
-## 5. Crawl Budget Protection Guidelines (Mandatory Verification)
+## 6. Crawl Budget Protection Guidelines (Mandatory Verification)
 
 Every piece of generated content and route change **must** comply with TriqFlow's crawl-budget rules:
 
@@ -159,7 +177,7 @@ Every piece of generated content and route change **must** comply with TriqFlow'
 
 ---
 
-## 6. New URL Indexing Pipeline (Publish -> Index Loop)
+## 7. New URL Indexing Pipeline (Publish -> Index Loop)
 
 Execute this sequence one-by-one for every new or materially updated `Post` or `Listing`:
 
@@ -183,7 +201,7 @@ Execute this sequence one-by-one for every new or materially updated `Post` or `
 
 ---
 
-## 7. Zero-to-Scale Content Schedule & GSC Non-Indexation Prevention Plan
+## 8. Zero-to-Scale Content Schedule & GSC Non-Indexation Prevention Plan
 
 Never bulk-dump dozens of new URLs at once — sudden velocity spikes on a new domain trigger **`Discovered - currently not indexed`** and waste crawl budget. Publishing thin or generic copy triggers **`Crawled - currently not indexed`**. Scale publishing velocity strictly in step with verified GSC indexation:
 
