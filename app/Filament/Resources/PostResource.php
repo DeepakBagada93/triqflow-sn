@@ -75,6 +75,16 @@ class PostResource extends Resource
                         ->required()
                         ->default('dispatch'),
 
+                    Forms\Components\TextInput::make('cover_image')
+                        ->label('Thumbnail / Cover Image Path or URL')
+                        ->placeholder('images/posts/what-is-harness-engineering.png')
+                        ->maxLength(500),
+
+                    Forms\Components\TextInput::make('cover_image_alt')
+                        ->label('Thumbnail Alt Text (SEO & Accessibility)')
+                        ->placeholder('Diagram showing typed AI agent execution harness and schema validation')
+                        ->maxLength(255),
+
                     Forms\Components\MarkdownEditor::make('body')
                         ->required()
                         ->columnSpanFull(),

@@ -46,6 +46,11 @@
 
             @if ($featured)
                 <article class="mt-10 grid gap-6 border border-rule bg-paper-deep p-6 lg:grid-cols-12 lg:p-10">
+                    @if ($featured->cover_image)
+                        <a href="{{ $featured->url() }}" class="block overflow-hidden border border-rule bg-white lg:col-span-12">
+                            <img src="{{ $featured->coverImageUrl() }}" alt="{{ $featured->cover_image_alt ?? $featured->title }}" class="aspect-[16/7] w-full object-cover" loading="eager">
+                        </a>
+                    @endif
                     <div class="lg:col-span-8">
                         <div class="flex flex-wrap items-center gap-3 kicker">
                             <span class="bg-accent px-2 py-0.5 text-white">Featured</span>
@@ -118,6 +123,11 @@
                 @foreach ($posts as $post)
                     <article class="flex flex-col justify-between border border-rule bg-white p-6 transition hover:border-ink">
                         <div>
+                            @if ($post->cover_image)
+                                <a href="{{ $post->url() }}" class="mb-4 block overflow-hidden border border-rule">
+                                    <img src="{{ $post->coverImageUrl() }}" alt="{{ $post->cover_image_alt ?? $post->title }}" class="aspect-[16/9] w-full object-cover transition duration-300 hover:scale-[1.02]" loading="lazy">
+                                </a>
+                            @endif
                             <div class="flex items-center justify-between gap-2 kicker text-muted">
                                 <span class="text-accent">{{ $post->kindLabel() }}</span>
                                 <span>{{ $post->read_minutes }} min</span>

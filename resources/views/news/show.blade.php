@@ -4,7 +4,7 @@
 @section('meta_description', $post->deck ?? 'An engineering dispatch from TriqFlow.')
 @section('canonical', $post->url())
 @section('og_type', 'article')
-@section('og_image', route('og.post', $post))
+@section('og_image', $post->coverImageUrl())
 @section('twitter_card', 'summary_large_image')
 
 @php
@@ -29,6 +29,7 @@
             'author' => $authorSchema,
             'publisher' => ['@type' => 'Organization', 'name' => 'TriqFlow', 'url' => route('home')],
             'mainEntityOfPage' => $post->url(),
+            'image' => $post->coverImageUrl(),
             'articleSection' => $post->sectionLabel(),
             'keywords' => implode(', ', $post->tags ?? []),
         ]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
@@ -121,6 +122,11 @@
 
         <div class="mt-8 grid gap-12 lg:grid-cols-12 lg:gap-0">
             <div class="min-w-0 lg:col-span-8 lg:pr-12">
+                @if ($post->cover_image)
+                    <figure class="mb-8 overflow-hidden border border-rule bg-paper-deep">
+                        <img src="{{ $post->coverImageUrl() }}" alt="{{ $post->cover_image_alt ?? $post->title }}" class="aspect-[16/9] w-full object-cover" loading="eager">
+                    </figure>
+                @endif
                 <div class="editorial dropcap">
                     {!! \Illuminate\Support\Str::markdown($post->body) !!}
                 </div>

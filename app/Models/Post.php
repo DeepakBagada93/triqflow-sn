@@ -86,6 +86,8 @@ class Post extends Model
         'kind',
         'pillar',
         'section',
+        'cover_image',
+        'cover_image_alt',
         'deck',
         'body',
         'tags',
@@ -188,6 +190,19 @@ class Post extends Model
             'section' => $this->sectionSlug(),
             'post' => $this->slug,
         ]);
+    }
+
+    public function coverImageUrl(): string
+    {
+        if (filled($this->cover_image)) {
+            if (str_starts_with($this->cover_image, 'http://') || str_starts_with($this->cover_image, 'https://')) {
+                return $this->cover_image;
+            }
+
+            return asset(ltrim($this->cover_image, '/'));
+        }
+
+        return route('og.post', $this);
     }
 
     public function getRouteKeyName(): string

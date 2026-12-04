@@ -53,6 +53,7 @@ Required fields for every `Post`:
 - `slug`: Clean kebab-case, primary-keyword-focused, immutable after publish.
 - `pillar` & `section`: One of `ai-news`, `ai-agents`, `automation`, `developer-tools`, `research` (plus `tutorials` for `section`).
 - `kicker`: Short uppercase label (e.g., `PILLAR GUIDE`, `TEARDOWN`, `BLUEPRINT`, `BENCHMARK`).
+- `cover_image` & `cover_image_alt`: 16:9 thumbnail path (`images/posts/<slug>.png` or `.jpg`) + descriptive SEO `alt` text.
 - `deck`: **145–158 chars** — doubles as `meta_description` and an **AEO answer-first summary** (lead with the direct answer/verdict + primary keyword + concrete outcome so Google SERPs, AI Overviews, and Perplexity extract it verbatim).
 - `body`: Markdown, **at least 1,500 words (1,500–1,800 words)** for every workflow, AI agent, developer tool, tutorial, teardown, or research piece (deeply detailed, high-E-E-A-T, high-value, zero fluff; never `< 1,500` words on flagship/pillar content).
 - `sources`: Structured JSON array of 2–4 primary sources: `[{"label": "...", "url": "https://...", "type": "official_blog|docs|paper|github_repo|benchmark"}]`.
@@ -129,7 +130,12 @@ High dwell time and low bounce rate signal real reader satisfaction to search en
 
 ---
 
-## 5. Technical SEO, AEO & GEO Optimization
+## 5. Technical SEO, AEO, GEO & Thumbnail Media Pipeline
+
+### Thumbnail Generation & Copyright-Free Stock Fallback
+Every published article must have a crisp `16:9` thumbnail saved locally under `public/images/posts/<slug>.png` (or `.jpg`) with descriptive `cover_image_alt` text:
+1. **Primary (AI Image Generation):** Use the `image-generator` subagent (or Flux / Nano Banana) to generate a custom `16:9` minimalist technical editorial visual matching TriqFlow's palette (`#F7F3EC` paper, `#171412` ink, `#B93C22` terracotta accent, zero text/watermarks) saved to `public/images/posts/<slug>.png`.
+2. **Fallback (Copyright-Free Stock Images):** If AI image generation fails, hits quota (`429`), or is unavailable, download a verified **copyright-free / CC0 stock photo** (Unsplash, Pexels, or Wikimedia Commons public domain) locally to `public/images/posts/<slug>.jpg` and set `cover_image` + `cover_image_alt`. Never hotlink external image URLs or use copyrighted assets.
 
 - **SEO + CTR Meta Title Formula (`title` — 50–60 chars):**
   - Front-load the exact target keyword + concrete engineering angle (comparison, architecture, cost, or step-by-step outcome).
