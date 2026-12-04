@@ -96,8 +96,10 @@ jobs:
             DEPLOY_DIR=${{ secrets.HOSTINGER_DEPLOY_PATH }}
             cd "\$DEPLOY_DIR"
             mkdir -p storage/framework/{cache,sessions,views} storage/logs storage/app/private/products storage/app/public
+            rm -f bootstrap/cache/*.php
+            php artisan package:discover --ansi
             php artisan migrate --force --no-interaction
-            php artisan storage:link || true
+            ln -sfn ../storage/app/public public/storage
             php artisan optimize:clear
             php artisan optimize
             php artisan filament:optimize || true
