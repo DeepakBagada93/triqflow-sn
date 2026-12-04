@@ -53,7 +53,17 @@ jobs:
         run: |
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' | sed '/^[[:space:]]*$/d' > ~/.ssh/deploy_key_raw
+          if ! grep -q "BEGIN OPENSSH PRIVATE KEY" ~/.ssh/deploy_key_raw; then
+            {
+              echo "-----BEGIN OPENSSH PRIVATE KEY-----"
+              cat ~/.ssh/deploy_key_raw
+              echo "-----END OPENSSH PRIVATE KEY-----"
+            } > ~/.ssh/deploy_key
+          else
+            mv ~/.ssh/deploy_key_raw ~/.ssh/deploy_key
+          fi
+          rm -f ~/.ssh/deploy_key_raw
           chmod 600 ~/.ssh/deploy_key
           if ! ssh-keygen -y -f ~/.ssh/deploy_key >/dev/null 2>&1; then
             echo "ERROR: HOSTINGER_SSH_KEY is not a valid private key."
