@@ -52,7 +52,7 @@ class PostController extends Controller
      */
     public function show(string $section, Post $post): View|RedirectResponse
     {
-        abort_unless($post->status === 'published', 404);
+        abort_unless($post->isPublished(), 404);
 
         if ($section !== $post->sectionSlug()) {
             return redirect()->to($post->url(), 301);
@@ -78,7 +78,7 @@ class PostController extends Controller
      */
     public function legacyRedirect(Post $post): RedirectResponse
     {
-        abort_unless($post->status === 'published', 404);
+        abort_unless($post->isPublished(), 404);
 
         return redirect()->to($post->url(), 301);
     }

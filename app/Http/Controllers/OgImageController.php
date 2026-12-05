@@ -28,7 +28,7 @@ class OgImageController extends Controller
 
     public function post(Post $post): Response
     {
-        if (! $post->published_at) {
+        if (! $post->isPublished() || ! $post->published_at) {
             abort(404);
         }
 

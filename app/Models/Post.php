@@ -160,6 +160,12 @@ class Post extends Model
 
     // ─── Helpers ──────────────────────────────────────────────────────────────
 
+    public function isPublished(): bool
+    {
+        return $this->status === 'published'
+            && ($this->published_at === null || $this->published_at->lte(now()));
+    }
+
     public function kindLabel(): string
     {
         return self::KINDS[$this->kind] ?? ucfirst($this->kind);
