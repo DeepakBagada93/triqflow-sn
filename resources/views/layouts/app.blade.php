@@ -46,6 +46,13 @@
                 @if (config('services.analytics.website_id')) data-website-id="{{ config('services.analytics.website_id') }}" @endif
             ></script>
         @endif
+
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5G3LDQ3T"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+        </script>
     </head>
     <body class="min-h-screen bg-paper font-sans text-ink antialiased @yield('body_class')">
         <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-ink focus:px-4 focus:py-2 focus:text-[11px] focus:font-semibold focus:uppercase focus:tracking-[0.18em] focus:text-paper">
