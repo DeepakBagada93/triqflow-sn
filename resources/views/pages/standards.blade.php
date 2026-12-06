@@ -48,7 +48,7 @@
 
     <section class="shell py-14 lg:py-20">
         <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
+            <div class="min-w-0">
                 <h2 class="font-display text-4xl leading-none tracking-[-0.02em]">What we publish</h2>
 
                 <div class="editorial mt-5">
@@ -62,7 +62,7 @@
                 </div>
             </div>
 
-            <div id="sellers">
+            <div id="sellers" class="min-w-0">
                 <h2 class="font-display text-4xl leading-none tracking-[-0.02em]">If you want to sell here</h2>
 
                 <div class="editorial mt-5">

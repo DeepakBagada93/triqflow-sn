@@ -120,10 +120,17 @@
     }
 
     .editorial {
+        min-width: 0;
+        max-width: 100%;
         color: var(--color-ink-soft);
         font-size: 1.0625rem;
         line-height: 1.8;
         overflow-wrap: break-word;
+    }
+
+    .editorial img {
+        max-width: 100%;
+        height: auto;
     }
 
     .editorial > * + * {
@@ -232,6 +239,23 @@
 
     .editorial tbody tr:last-child td {
         border-bottom: 0;
+    }
+
+    @media (max-width: 767px) {
+        .editorial table {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            font-size: 0.8125rem;
+        }
+
+        .editorial thead th,
+        .editorial tbody td {
+            min-width: 7.5rem;
+            padding: 0.55rem 0.75rem 0.55rem 0;
+        }
     }
 
     .editorial hr {
