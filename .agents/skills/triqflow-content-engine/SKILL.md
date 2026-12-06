@@ -193,12 +193,14 @@ Execute this sequence one-by-one for every new or materially updated `Post` or `
    - Verify `body` hits **at least 1,500 words (1,500–1,800 words)** for articles—whether workflow, AI agent, MCP, tutorial, or teardown—with zero anti-fluff blocklist phrases, and verify `Listing` `description` is detailed (`250+` words) with complete `setup_guide` and `editor_notes`.
    - Verify `sources` has 2–4 working primary URLs with `type`, and `editorial_checks` are completed.
    - Verify dwell-time & conversion elements: comparison table or runnable code block, **3–5 contextual internal links**, and **2 CTAs** (1 mid-article + 1 closing).
-2. **Publish**
-   - Set `status = 'published'` and `published_at <= now()`.
-3. **Live Endpoint Verification**
-   - Confirm HTTP `200` on `/{section}/{slug}` (or `/p/{slug}`).
-   - Confirm HTTP `200` and `Content-Type: image/png` on `/og/post/{slug}.png` (or `/og/listing/{slug}.png`).
-   - Confirm the canonical URL appears in `/sitemap.xml`, `/feed.xml`, and `/llms.txt`.
+2. **Publish & Sync to Production MySQL**
+   - Set `status = 'published'` and `published_at <= now()` (or a future UTC `published_at` for scheduled posts; `03:30:00 UTC` = `09:00:00 IST`).
+   - **Never leave content only in local MySQL:** Push/upsert new or scheduled `posts` into the **live Hostinger production MySQL** (`u775719140_triqflow` at `domains/triqflow.com/app` via SSH `u775719140@86.38.243.124` port `65002`, or via `/admin` Filament). Note: the author foreign key column in `posts` is `user_id` (not `author_id`).
+   - Commit and push any new `public/images/posts/<slug>.*` thumbnails to `main` so GitHub Actions deploys them, and run `php artisan optimize:clear` on production after DB updates.
+3. **Live Endpoint Verification (`https://triqflow.com`)**
+   - Confirm HTTP `200` on `https://triqflow.com/{section}/{slug}` (or `/p/{slug}`) for published posts, and HTTP `404` for future scheduled posts.
+   - Confirm HTTP `200` on the cover image (`https://triqflow.com/images/posts/{slug}.*`) and HTTP `200` (`Content-Type: image/png`) on `/og/post/{slug}.png` (or `/og/listing/{slug}.png`).
+   - Confirm the canonical URL appears in `/sitemap.xml`, `/feed.xml`, and `/llms.txt` (and future scheduled posts do not).
 4. **Push for Fresh Indexing**
    - Submit the newly published canonical URL via Google Search Console URL Inspection / Indexing API (and Bing IndexNow if configured).
    - Recirculate from at least 1 related existing article or listing so Googlebot discovers the internal link on its next crawl.
