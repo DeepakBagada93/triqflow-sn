@@ -15,6 +15,12 @@ Use this skill to build, verify, package into a clean `.zip` archive, and docume
 1. **Current Phase (Free Skills, Workflows & Agents):** Default to `listing_type = 'free_directory'` (`price = 0`) to maximize developer adoption, organic traffic, backlinks, and `/newsletter` signups.
 2. **Future Phase (Paid Packs):** Flip flagship or commercial packs to `listing_type = 'paid_product'` with INR (Razorpay/UPI) and USD (Stripe) pricing and 15-minute signed `.zip` delivery (`/download/{orderItem}`).
 
+### Mandatory Pre-Flight: Memory, Calendar & Google Crawl/Indexing Budget
+Before designing, building, or scheduling any digital product:
+1. **Deduplication Check:** Read [.agents/MEMORY.md](file:///Users/deepakbagada/triqflow/.agents/MEMORY.md) **and** query live production MySQL (`u775719140_triqflow` over SSH: `ssh -i ~/.ssh/triqflow_hostinger_ed25519 -p 65002 u775719140@86.38.243.124`) for existing `listings` and `posts` (`slug`, `title`, `published_at`)—never repeat an existing product slug, core deliverable, or overlapping keyword.
+2. **Unified Crawl & Indexing Budget Check:** Verify the calendar in [.agents/MEMORY.md](file:///Users/deepakbagada/triqflow/.agents/MEMORY.md) across **both** `posts` and `listings` so combined `sitemap.xml` additions never exceed the active Phase cap in [.agents/skills/triqflow-content-engine/SKILL.md](file:///Users/deepakbagada/triqflow/.agents/skills/triqflow-content-engine/SKILL.md) (Phase 1: max 1–2 new listings/week alongside 3–4 posts/week; never bulk-dump URLs).
+3. **Live DB & Server-Side Scheduling Only (Zero Local DB):** Never create or stage listings in a local database. Upload `.zip` archives directly to `domains/triqflow.com/app/storage/app/private/products/<slug>.zip`, write `Listing` records directly to live MySQL (`u775719140_triqflow`), use `status = 'published'` with a future UTC `published_at` for server-side auto-publishing (`Listing::scopePublished()` / `isPublished()`), run `php artisan optimize:clear` on production, and **log the entry in [.agents/MEMORY.md](file:///Users/deepakbagada/triqflow/.agents/MEMORY.md)**.
+
 ---
 
 ## 1. Standard Digital Product Folder Structure

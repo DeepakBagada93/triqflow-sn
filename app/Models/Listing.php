@@ -42,6 +42,7 @@ class Listing extends Model
         'is_featured',
         'featured_until',
         'status',
+        'published_at',
     ];
 
     protected function casts(): array
@@ -53,6 +54,7 @@ class Listing extends Model
             'compare_at_price' => 'decimal:2',
             'is_featured' => 'boolean',
             'featured_until' => 'datetime',
+            'published_at' => 'datetime',
             'upvotes_count' => 'integer',
             'downloads_count' => 'integer',
             'file_size_kb' => 'integer',
@@ -63,7 +65,17 @@ class Listing extends Model
 
     public function scopePublished(Builder $query): Builder
     {
-        return $query->where('status', 'published');
+        return $query->where('status', 'published')
+            ->where(function (Builder $q): void {
+                $q->whereNull('published_at')
+                    ->orWhere('published_at', '<=', now());
+            });
+    }
+
+    public function isPublished(): bool
+    {
+        return $this->status === 'published'
+            && ($this->published_at === null || $this->published_at->isPast());
     }
 
     public function scopeFeatured(Builder $query): Builder

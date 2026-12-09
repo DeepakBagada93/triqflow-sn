@@ -15,7 +15,7 @@ class OgImageController extends Controller
 {
     public function listing(Listing $listing): Response
     {
-        if ($listing->status !== 'published') {
+        if (! $listing->isPublished()) {
             abort(404);
         }
 

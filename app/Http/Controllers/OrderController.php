@@ -39,7 +39,7 @@ class OrderController extends Controller
      */
     public function store(Request $request, Listing $listing): RedirectResponse
     {
-        if ($listing->status !== 'published') {
+        if (! $listing->isPublished()) {
             abort(404);
         }
 

@@ -105,7 +105,7 @@ class ListingController extends Controller
      */
     public function show(Listing $listing): View
     {
-        abort_unless($listing->status === 'published', 404);
+        abort_unless($listing->isPublished(), 404);
 
         $listing->load(['category', 'user', 'reviews.user']);
 
