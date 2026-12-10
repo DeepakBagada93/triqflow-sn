@@ -40,7 +40,7 @@
             </nav>
 
             <div class="mt-6 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-end">
-                <div>
+                <div class="min-w-0">
                     <p class="kicker text-accent">{{ $meta['kicker'] }}</p>
                     <h1 class="mt-3 max-w-3xl font-display text-[2.5rem] leading-[0.98] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
                         {{ $meta['title'] }}

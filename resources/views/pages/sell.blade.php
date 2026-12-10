@@ -9,7 +9,7 @@
     <header class="border-b border-rule bg-paper-deep">
         <div class="shell py-12 lg:py-16">
             <p class="kicker text-accent">For builders</p>
-            <h1 class="mt-3 max-w-2xl font-display text-5xl leading-[0.95] tracking-[-0.03em] lg:text-6xl">
+            <h1 class="mt-3 max-w-2xl font-display text-4xl leading-[0.95] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
                 Publish a listing the desk can stand behind.
             </h1>
             <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-soft">

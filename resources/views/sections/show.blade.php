@@ -26,7 +26,7 @@
     <section class="border-b border-rule py-12 lg:py-16">
         <div class="shell">
             <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
-                <div class="lg:col-span-8">
+                <div class="min-w-0 lg:col-span-8">
                     <p class="kicker text-accent">{{ $meta['kicker'] }}</p>
                     <h1 class="mt-3 font-display text-4xl leading-[0.96] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
                         {{ $meta['title'] }}
@@ -36,7 +36,7 @@
                     </p>
                 </div>
 
-                <div class="lg:col-span-4 lg:text-right">
+                <div class="min-w-0 lg:col-span-4 lg:text-right">
                     <a href="{{ route('pages.newsletter') }}" class="inline-flex items-center gap-2 border border-ink px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink transition hover:bg-ink hover:text-paper">
                         Get weekly {{ \Illuminate\Support\Str::lower($meta['title']) }}
                         <span aria-hidden="true">&rarr;</span>
@@ -51,7 +51,7 @@
                             <img src="{{ $featured->coverImageUrl() }}" alt="{{ $featured->cover_image_alt ?? $featured->title }}" class="aspect-[16/7] w-full object-cover" loading="eager">
                         </a>
                     @endif
-                    <div class="lg:col-span-8">
+                    <div class="min-w-0 lg:col-span-8">
                         <div class="flex flex-wrap items-center gap-3 kicker">
                             <span class="bg-accent px-2 py-0.5 text-white">Featured</span>
                             <span class="text-muted">{{ $featured->kindLabel() }}</span>
@@ -66,7 +66,7 @@
                         @endif
                     </div>
 
-                    <div class="flex flex-col justify-between border-t border-rule pt-4 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                    <div class="flex min-w-0 flex-col justify-between border-t border-rule pt-4 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
                         <div class="text-xs text-muted">
                             <p class="font-medium text-ink">{{ $featured->author?->name ?? 'TriqFlow Editorial Desk' }}</p>
                             <p class="mt-1">{{ $featured->published_at?->format('F j, Y') }}</p>
@@ -93,7 +93,7 @@
                 @endforeach
             </div>
 
-            <form method="GET" action="{{ route('sections.show', $section) }}" class="flex items-center gap-2">
+            <form method="GET" action="{{ route('sections.show', $section) }}" class="flex w-full items-center gap-2 sm:w-auto">
                 @if ($filters['kind'] !== '')
                     <input type="hidden" name="kind" value="{{ $filters['kind'] }}">
                 @endif
@@ -102,9 +102,9 @@
                     name="q"
                     value="{{ $filters['q'] }}"
                     placeholder="Filter {{ \Illuminate\Support\Str::lower($meta['title']) }}..."
-                    class="border border-rule bg-white px-3 py-2 text-xs text-ink placeholder:text-muted focus:border-ink focus:outline-none"
+                    class="min-w-0 flex-1 border border-rule bg-white px-3 py-2 text-xs text-ink placeholder:text-muted focus:border-ink focus:outline-none sm:w-48 sm:flex-none"
                 >
-                <button type="submit" class="bg-ink px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper transition hover:bg-accent">
+                <button type="submit" class="shrink-0 bg-ink px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper transition hover:bg-accent">
                     Filter
                 </button>
             </form>

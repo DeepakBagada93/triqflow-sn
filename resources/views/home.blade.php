@@ -37,7 +37,7 @@
 
     {{-- Cover story + most popular --}}
     <section class="shell grid gap-10 py-10 lg:grid-cols-12 lg:gap-0 lg:py-14">
-        <div class="lg:col-span-8 lg:pr-10">
+        <div class="min-w-0 lg:col-span-8 lg:pr-10">
             @if ($featured)
                 <article>
                     <a href="{{ route('listings.show', $featured) }}" class="group block overflow-hidden">
@@ -99,7 +99,7 @@
             @endif
         </div>
 
-        <aside class="mt-12 border-t border-rule pt-8 lg:col-span-4 lg:mt-0 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
+        <aside class="mt-12 min-w-0 border-t border-rule pt-8 lg:col-span-4 lg:mt-0 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
             <div class="flex items-baseline justify-between border-b-2 border-ink pb-3">
                 <h2 class="kicker">Most popular</h2>
                 <span class="kicker text-muted">This week</span>
@@ -257,7 +257,7 @@
 
             <div class="mt-4 grid gap-x-12 lg:grid-cols-2">
                 @foreach ($directory as $index => $listing)
-                    <a href="{{ route('listings.show', $listing) }}" class="group flex items-start gap-5 border-b border-paper/15 py-6">
+                    <a href="{{ route('listings.show', $listing) }}" class="group flex min-w-0 items-start gap-4 border-b border-paper/15 py-6 sm:gap-5">
                         <span class="w-8 shrink-0 font-display text-2xl leading-none text-paper/25 transition group-hover:text-accent-soft">
                             {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
                         </span>
@@ -337,7 +337,7 @@
     <section id="desk" class="border-t border-rule bg-ink text-paper">
         <div class="shell py-14 lg:py-20">
             <div class="grid gap-10 lg:grid-cols-[0.85fr_1.4fr] lg:gap-16">
-                <div>
+                <div class="min-w-0">
                     <p class="kicker text-accent-soft">From the desk</p>
 
                     <h2 class="mt-3 font-display text-4xl leading-[0.98] tracking-[-0.02em] text-paper lg:text-5xl">
@@ -354,7 +354,7 @@
                     </a>
                 </div>
 
-                <div class="divide-y divide-paper/15 border-t border-paper/15">
+                <div class="min-w-0 divide-y divide-paper/15 border-t border-paper/15">
                     @foreach ($dispatches as $dispatch)
                         <article class="reveal grid gap-3 py-6 sm:grid-cols-[7rem_1fr] sm:gap-6">
                             <div>

@@ -20,8 +20,8 @@
 
     <section class="shell py-12 lg:py-16">
         <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-0">
-            <div class="lg:pr-12">
-                <div class="flex items-baseline justify-between border-b-2 border-ink pb-3">
+            <div class="min-w-0 lg:pr-12">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-ink pb-3">
                     <h2 class="kicker">Saved listings</h2>
                     <div class="flex items-center gap-4">
                         <button type="button" data-saved-export="md" class="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted transition hover:text-ink">
@@ -49,7 +49,7 @@
                 </div>
             </div>
 
-            <aside class="lg:border-l lg:border-rule lg:pl-12">
+            <aside class="min-w-0 lg:border-l lg:border-rule lg:pl-12">
                 <div class="flex items-baseline justify-between border-b-2 border-ink pb-3">
                     <h2 class="kicker">Recently viewed</h2>
                     <span class="kicker text-muted">This device</span>

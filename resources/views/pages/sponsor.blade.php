@@ -10,7 +10,7 @@
         <p class="kicker text-accent">Sponsorship</p>
 
         <div class="mt-4 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-            <h1 class="max-w-3xl font-display text-[2.7rem] leading-[0.95] tracking-[-0.02em] sm:text-6xl">
+            <h1 class="max-w-3xl font-display text-[2.25rem] leading-[0.95] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
                 Reach the people who actually deploy.
             </h1>
 

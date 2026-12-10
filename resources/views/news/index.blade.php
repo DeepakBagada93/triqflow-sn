@@ -12,7 +12,7 @@
     <header class="border-b border-rule">
         <div class="shell py-10 lg:py-14">
             <div class="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-                <div>
+                <div class="min-w-0">
                     <p class="kicker text-accent">The desk</p>
                     <h1 class="mt-3 max-w-3xl font-display text-[2.6rem] leading-[0.96] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
                         What shipped, what broke, what we rejected.
@@ -58,7 +58,7 @@
     @if ($featured && $posts->onFirstPage() && $filters['kind'] === '' && $filters['q'] === '')
         <section class="shell py-10 lg:py-14">
             <article class="grid gap-8 border-b border-rule pb-12 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12">
-                <div>
+                <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-x-3 gap-y-2 kicker">
                         <span class="bg-accent px-2 py-1 text-white">{{ $featured->kindLabel() }}</span>
                         <span class="text-muted">{{ $featured->read_minutes }} min read</span>
@@ -117,14 +117,14 @@
                 @endforeach
             </div>
 
-            <form method="GET" action="{{ route('news.index') }}" class="flex items-center gap-2">
+            <form method="GET" action="{{ route('news.index') }}" class="flex w-full items-center gap-2 sm:w-auto">
                 @if ($filters['kind'] !== '')
                     <input type="hidden" name="kind" value="{{ $filters['kind'] }}">
                 @endif
                 <label for="desk-q" class="sr-only">Search the desk</label>
                 <input id="desk-q" type="search" name="q" value="{{ $filters['q'] }}" placeholder="Search dispatches…"
-                    class="w-44 border border-rule bg-white px-3 py-2 text-sm placeholder:text-muted focus:border-ink focus:outline-none">
-                <button type="submit" class="border border-ink px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink transition hover:bg-ink hover:text-paper">
+                    class="min-w-0 flex-1 border border-rule bg-white px-3 py-2 text-sm placeholder:text-muted focus:border-ink focus:outline-none sm:w-44 sm:flex-none">
+                <button type="submit" class="shrink-0 border border-ink px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink transition hover:bg-ink hover:text-paper">
                     Go
                 </button>
             </form>

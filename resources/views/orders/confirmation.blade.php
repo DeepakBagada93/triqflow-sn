@@ -5,7 +5,7 @@
 
 @section('content')
     <section class="shell py-12 lg:py-16">
-        <div class="mx-auto max-w-2xl border border-rule bg-white p-8">
+        <div class="mx-auto max-w-2xl border border-rule bg-white p-5 sm:p-8">
             @if (session('order_status'))
                 <div class="mb-6 border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
                     {{ session('order_status') }}
@@ -27,20 +27,20 @@
 
             <dl class="mt-6 space-y-3 border-y border-rule py-5 text-sm">
                 <div class="flex justify-between gap-4">
-                    <dt class="text-muted">Order number</dt>
-                    <dd class="font-medium">{{ $order->order_number }}</dd>
+                    <dt class="shrink-0 text-muted">Order number</dt>
+                    <dd class="min-w-0 text-right font-medium break-all">{{ $order->order_number }}</dd>
                 </div>
                 <div class="flex justify-between gap-4">
-                    <dt class="text-muted">Status</dt>
-                    <dd class="font-medium uppercase tracking-[0.12em]">{{ $order->status }}</dd>
+                    <dt class="shrink-0 text-muted">Status</dt>
+                    <dd class="text-right font-medium uppercase tracking-[0.12em]">{{ $order->status }}</dd>
                 </div>
                 <div class="flex justify-between gap-4">
-                    <dt class="text-muted">Payment preference</dt>
-                    <dd class="font-medium">{{ str_replace('_', ' ', ucfirst($order->payment_method ?? $order->payment_gateway)) }}</dd>
+                    <dt class="shrink-0 text-muted">Payment preference</dt>
+                    <dd class="min-w-0 text-right font-medium">{{ str_replace('_', ' ', ucfirst($order->payment_method ?? $order->payment_gateway)) }}</dd>
                 </div>
                 <div class="flex justify-between gap-4">
-                    <dt class="text-muted">Total</dt>
-                    <dd class="font-medium">{{ $order->currency }} {{ number_format((float) $order->total_amount, 2) }}</dd>
+                    <dt class="shrink-0 text-muted">Total</dt>
+                    <dd class="text-right font-medium">{{ $order->currency }} {{ number_format((float) $order->total_amount, 2) }}</dd>
                 </div>
             </dl>
 

@@ -19,7 +19,7 @@
 
     <section class="shell py-12 lg:py-16">
         <div class="grid gap-10 lg:grid-cols-12">
-            <div class="space-y-8 lg:col-span-8">
+            <div class="min-w-0 space-y-8 lg:col-span-8">
                 <div>
                     <h2 class="font-display text-3xl tracking-[-0.02em]">Our Editorial &amp; Engineering Standards</h2>
                     <p class="mt-3 text-base leading-relaxed text-ink-soft">
@@ -62,7 +62,7 @@
                 </div>
             </div>
 
-            <aside class="space-y-6 lg:col-span-4">
+            <aside class="min-w-0 space-y-6 lg:col-span-4">
                 <div class="border border-rule bg-paper-deep p-6">
                     <p class="kicker text-muted">Five Content Pillars</p>
                     <ul class="mt-4 space-y-3 text-sm">

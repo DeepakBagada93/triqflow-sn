@@ -56,7 +56,7 @@
     </div>
 
     <article class="shell grid gap-12 pb-16 lg:grid-cols-12 lg:gap-0" data-history-meta="{{ $listing->category?->name }}">
-        <div class="lg:col-span-8 lg:pr-12">
+        <div class="min-w-0 lg:col-span-8 lg:pr-12">
             <p class="kicker text-accent">
                 {{ $listing->editorial_kicker ?? $listing->category?->name }}
             </p>
@@ -65,7 +65,7 @@
                 {{ $listing->title }}
             </h1>
 
-            <p class="mt-4 max-w-2xl text-xl leading-relaxed text-ink-soft">
+            <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft sm:text-xl">
                 {{ $listing->tagline }}
             </p>
 
@@ -115,15 +115,15 @@
             </section>
 
             <section class="mt-12 border-t border-rule pt-6">
-                <div class="flex items-baseline justify-between">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
                     <h2 class="font-display text-3xl leading-none">Reader reviews</h2>
                     <span class="kicker text-muted">Verified purchases only</span>
                 </div>
 
                 @forelse ($listing->reviews as $review)
                     <div class="mt-6 border-t border-rule pt-4">
-                        <div class="flex items-center justify-between">
-                            <p class="text-sm font-medium">{{ $review->user?->name }}</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <p class="min-w-0 text-sm font-medium">{{ $review->user?->name }}</p>
                             <p class="text-[11px] uppercase tracking-[0.14em] text-muted">
                                 {{ str_repeat('★', $review->rating) }}{{ str_repeat('☆', 5 - $review->rating) }}
                             </p>
@@ -139,7 +139,7 @@
         </div>
 
         {{-- Buy box --}}
-        <aside class="lg:col-span-4">
+        <aside class="min-w-0 lg:col-span-4">
             <div class="border border-rule bg-white p-6 lg:sticky lg:top-24">
                 <div>
                     <p class="kicker text-muted">
@@ -229,15 +229,15 @@
         <section class="border-t border-rule">
             <div class="shell py-12 lg:py-14">
                 <div class="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:items-center">
-                    <div>
+                    <div class="min-w-0">
                         <p class="kicker text-accent">The teardown</p>
                         <h2 class="mt-2 font-display text-3xl leading-none lg:text-4xl">
                             Before you buy, read the post-mortem.
                         </h2>
                     </div>
 
-                    <a href="{{ $dispatch->url() }}" class="group flex items-start justify-between gap-6 border border-rule bg-white p-6 transition hover:border-ink">
-                        <div>
+                    <a href="{{ $dispatch->url() }}" class="group flex min-w-0 items-start justify-between gap-4 border border-rule bg-white p-5 transition hover:border-ink sm:gap-6 sm:p-6">
+                        <div class="min-w-0">
                             <p class="kicker text-[9px] text-muted">{{ $dispatch->kindLabel() }} &middot; {{ $dispatch->read_minutes }} min read</p>
                             <p class="mt-2 font-display text-2xl leading-tight group-hover:text-accent">{{ $dispatch->title }}</p>
                             <p class="mt-1 line-clamp-2 text-sm leading-relaxed text-ink-soft">{{ $dispatch->deck }}</p>
@@ -299,7 +299,7 @@
         aria-labelledby="checkout-dialog-title"
         class="m-auto max-h-[90vh] w-[min(92vw,32rem)] overflow-y-auto border border-rule bg-paper p-0 text-ink"
     >
-        <div class="border-b border-rule px-6 py-5">
+        <div class="border-b border-rule px-5 py-4 sm:px-6 sm:py-5">
             <div class="flex items-start justify-between gap-4">
                 <div>
                     <p class="kicker text-accent">{{ $listing->isPaid() ? 'Order request' : 'Access request' }}</p>
@@ -314,7 +314,7 @@
             </div>
         </div>
 
-        <form method="POST" action="{{ route('checkout.store', $listing) }}" class="px-6 py-5">
+        <form method="POST" action="{{ route('checkout.store', $listing) }}" class="px-5 py-4 sm:px-6 sm:py-5">
             @csrf
 
             <div class="flex items-center justify-between gap-4 border-b border-rule pb-3 text-sm">

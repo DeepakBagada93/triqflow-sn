@@ -5,7 +5,7 @@
 
 @section('content')
     <section class="shell py-14 lg:py-20">
-        <div class="mx-auto max-w-md border border-rule bg-white p-8">
+        <div class="mx-auto max-w-md border border-rule bg-white p-6 sm:p-8">
             <p class="kicker text-accent">Buyer desk</p>
             <h1 class="mt-2 font-display text-4xl leading-none tracking-[-0.02em]">Sign in</h1>
             <p class="mt-3 text-sm leading-relaxed text-ink-soft">

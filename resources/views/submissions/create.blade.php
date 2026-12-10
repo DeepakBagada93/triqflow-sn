@@ -19,7 +19,7 @@
 
     <section class="shell py-12 lg:py-16">
         <div class="grid gap-12 lg:grid-cols-12">
-            <div class="lg:col-span-8">
+            <div class="min-w-0 lg:col-span-8">
                 @if (session('submission_status'))
                     <div class="mb-8 border border-ink bg-paper-deep p-5 text-sm text-ink">
                         {{ session('submission_status') }}
@@ -160,7 +160,7 @@
                 </form>
             </div>
 
-            <aside class="space-y-6 lg:col-span-4">
+            <aside class="min-w-0 space-y-6 lg:col-span-4">
                 <div class="border border-rule bg-paper-deep p-6">
                     <p class="kicker text-accent">Review Policy</p>
                     <h2 class="mt-2 font-display text-2xl">How submissions go live</h2>
