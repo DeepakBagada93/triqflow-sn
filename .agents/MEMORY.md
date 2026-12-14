@@ -40,10 +40,12 @@
 | 7 | `2026-12-15 04:30:00` | `2026-12-15 10:00:00` | `multi-agent-packs` | `crewai-research-brief-swarm` | CrewAI 3-agent competitor research & Pydantic brief pack | Scheduled (Server) |
 | 8 | `2026-12-15 11:30:00` | `2026-12-15 17:00:00` | `mcp-servers` | `mcp-github-triage-server` | Read-only TypeScript GitHub issue triage & PR MCP server | Scheduled (Server) |
 | 9 | `2026-12-16 04:00:00` | `2026-12-16 09:30:00` | `n8n-workflows` | `n8n-stripe-dunning-recovery-kit` | n8n Stripe failed-payment dunning & Postgres idempotency kit | Scheduled (Server) |
+| 10 | `2026-12-23 04:30:00` | `2026-12-23 10:00:00` | `n8n-workflows` | `n8n-v3-hitl-approval-proxy-kit` | n8n v3 AI agent HITL approval proxy & Postgres idempotency kit | Scheduled (Server) |
+| 11 | `2026-12-25 04:30:00` | `2026-12-25 10:00:00` | `mcp-servers` | `mcp-oauth21-stateless-starter` | Stateless MCP 2026-07-28 Streamable HTTP & OAuth 2.1 starter | Scheduled (Server) |
 
 ---
 
 ## Rejected / Deferred Topics & Deduplication Notes
 - Do not write another generic "LangGraph Postgres checkpoint" tutorial (`#4`) or another "n8n DLQ" starter (`#1`).
 - Next open **editorial** slots (Phase 1/2 — 1 URL/day max): `2026-12-22+` (recommended pillars: `tutorials`, `automation`, or `ai-agents`).
-- Next open **product** slot: after `2026-12-23` to let the 5-product Dec 14–16 launch settle within weekly `sitemap.xml` crawl budget.
+- Next open **product** slot: `2026-12-27+` (Phase 1/2 cap: max 1–2 new listings/week).
