@@ -22,18 +22,28 @@
 | 7 | `2026-12-10 03:30:00` | `2026-12-10 09:00:00` | `ai-agents` | `openai-agents-sdk-vs-claude-agent-sdk` | OpenAI Agents SDK vs Claude Agent SDK comparison | Scheduled (Server) |
 | 8 | `2026-12-11 03:30:00` | `2026-12-11 09:00:00` | `developer-tools` | `openrouter-vs-groq-vs-cerebras` | OpenRouter vs Groq vs Cerebras inference API guide | Scheduled (Server) |
 | 6 | `2026-12-12 03:30:00` | `2026-12-12 09:00:00` | `ai-news` | `gemini-4-live-gpt6-cyber-anthropic-pause` | Gemini 4 Live, GPT-6 cyber tests & Anthropic pause | Scheduled (Server) |
+| 9 | `2026-12-17 03:30:00` | `2026-12-17 09:00:00` | `automation` | `n8n-v3-ai-agent-channels-hitl-approvals` | n8n v3 AI agent channels, HITL approvals & governance | Scheduled (Server) |
+| 10 | `2026-12-18 03:30:00` | `2026-12-18 09:00:00` | `ai-agents` | `workload-authorization-grant-wag-agent-security` | Workload Authorization Grant (WAG) OAuth security | Scheduled (Server) |
+| 11 | `2026-12-19 03:30:00` | `2026-12-19 09:00:00` | `developer-tools` | `mcp-streamable-http-oauth-guide` | MCP 2026-07-28 stateless Streamable HTTP & OAuth 2.1 | Scheduled (Server) |
+| 12 | `2026-12-20 03:30:00` | `2026-12-20 09:00:00` | `ai-news` | `google-gemini-enterprise-agent-minis-cross-model` | Google Gemini agent, Minis & cross-model governance | Scheduled (Server) |
+| 13 | `2026-12-21 03:30:00` | `2026-12-21 09:00:00` | `research` | `langgraph-vs-crewai-production-benchmarks` | LangGraph StateGraphs vs CrewAI Flows in production | Scheduled (Server) |
 
 ### Digital Products (`listings`)
 | ID | Date (UTC) | Date (IST) | Category | Slug | Core Deliverable | Status |
 |---|---|---|---|---|---|---|
 | 1 | `NULL` (2026-12-04) | `2026-12-04` | `n8n-workflows` | `n8n-webhook-dlq-starter-kit` | n8n webhook idempotency & DLQ starter kit | Live |
 | 2 | `2026-12-09 17:28:27` | `2026-12-09 22:58:27` | `claude-rules` | `claude-code-security-hooks-pack` | Claude Code `PreToolUse` security hooks & `CLAUDE.md` | Live |
-| 3 | `2026-12-09 17:45:00` | `2026-12-09 23:15:00` | `mcp-servers` | `mcp-postgres-readonly-server` | Scoped read-only Postgres TypeScript MCP server | Scheduled (Server) |
-| 4 | `2026-12-09 18:15:00` | `2026-12-09 23:45:00` | `ai-agent-packs` | `langgraph-hitl-checkpoint-starter` | LangGraph HITL `interrupt()` & Postgres checkpointer | Scheduled (Server) |
+| 3 | `2026-12-09 17:45:00` | `2026-12-09 23:15:00` | `mcp-servers` | `mcp-postgres-readonly-server` | Scoped read-only Postgres TypeScript MCP server | Live |
+| 4 | `2026-12-09 18:15:00` | `2026-12-09 23:45:00` | `ai-agent-packs` | `langgraph-hitl-checkpoint-starter` | LangGraph HITL `interrupt()` & Postgres checkpointer | Live |
+| 5 | `2026-12-14 05:30:00` | `2026-12-14 11:00:00` | `make-scenarios` | `make-ai-lead-router-scenario` | Make.com AI lead qualification & Slack/HubSpot router | Scheduled (Server) |
+| 6 | `2026-12-14 13:00:00` | `2026-12-14 18:30:00` | `cursor-skillmd` | `cursor-laravel-strict-rules-pack` | Cursor strict Laravel 12 & PHP 8.4 `.mdc` + `SKILL.md` pack | Scheduled (Server) |
+| 7 | `2026-12-15 04:30:00` | `2026-12-15 10:00:00` | `multi-agent-packs` | `crewai-research-brief-swarm` | CrewAI 3-agent competitor research & Pydantic brief pack | Scheduled (Server) |
+| 8 | `2026-12-15 11:30:00` | `2026-12-15 17:00:00` | `mcp-servers` | `mcp-github-triage-server` | Read-only TypeScript GitHub issue triage & PR MCP server | Scheduled (Server) |
+| 9 | `2026-12-16 04:00:00` | `2026-12-16 09:30:00` | `n8n-workflows` | `n8n-stripe-dunning-recovery-kit` | n8n Stripe failed-payment dunning & Postgres idempotency kit | Scheduled (Server) |
 
 ---
 
 ## Rejected / Deferred Topics & Deduplication Notes
 - Do not write another generic "LangGraph Postgres checkpoint" tutorial (`#4`) or another "n8n DLQ" starter (`#1`).
-- Next open **editorial** slots (Phase 1 — 1 URL/day max): `2026-12-13+` (recommended pillars: `automation` or `ai-agents`).
-- Next open **product** slot: after `2026-12-12` to keep weekly `sitemap.xml` product additions within Phase 1 crawl budget.
+- Next open **editorial** slots (Phase 1/2 — 1 URL/day max): `2026-12-22+` (recommended pillars: `tutorials`, `automation`, or `ai-agents`).
+- Next open **product** slot: after `2026-12-23` to let the 5-product Dec 14–16 launch settle within weekly `sitemap.xml` crawl budget.
