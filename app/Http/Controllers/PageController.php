@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
 use App\Models\Listing;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -35,7 +35,14 @@ class PageController extends Controller
      */
     public function newsletter(): View
     {
-        return view('pages.subscribe');
+        $recentDispatches = Post::query()
+            ->with('author')
+            ->published()
+            ->latestFirst()
+            ->limit(4)
+            ->get();
+
+        return view('pages.subscribe', compact('recentDispatches'));
     }
 
     /**
@@ -51,15 +58,25 @@ class PageController extends Controller
             ->get()
             ->filter(fn (Post $post): bool => count($post->attachments ?? []) > 0);
 
-        $freeListings = Listing::query()
-            ->with(['category', 'user'])
+        $blueprints = Post::query()
+            ->with('author')
             ->published()
-            ->whereIn('listing_type', ['free_directory', 'freemium'])
-            ->orderByDesc('upvotes_count')
-            ->limit(12)
+            ->whereIn('kind', ['teardown', 'checklist'])
+            ->latestFirst()
+            ->limit(6)
             ->get();
 
-        return view('pages.resources', compact('postsWithAttachments', 'freeListings'));
+        $directoryCount = Listing::query()
+            ->published()
+            ->whereIn('listing_type', ['free_directory', 'freemium'])
+            ->count();
+
+        $skillsCount = Listing::query()
+            ->published()
+            ->whereHas('category', fn ($q) => $q->whereIn('slug', ['claude-rules', 'cursor-skillmd']))
+            ->count();
+
+        return view('pages.resources', compact('postsWithAttachments', 'blueprints', 'directoryCount', 'skillsCount'));
     }
 
     /**
@@ -205,65 +222,61 @@ class PageController extends Controller
      */
     public function sitemap(): Response
     {
-        $urls = [
-            ['loc' => route('home'), 'priority' => '1.0'],
-            ['loc' => route('sections.show', 'ai-news'), 'priority' => '0.9'],
-            ['loc' => route('sections.show', 'ai-agents'), 'priority' => '0.9'],
-            ['loc' => route('sections.show', 'automation'), 'priority' => '0.9'],
-            ['loc' => route('sections.show', 'developer-tools'), 'priority' => '0.9'],
-            ['loc' => route('sections.show', 'tutorials'), 'priority' => '0.9'],
-            ['loc' => route('sections.show', 'research'), 'priority' => '0.9'],
-            ['loc' => route('pages.resources'), 'priority' => '0.8'],
-            ['loc' => route('authors.index'), 'priority' => '0.7'],
-            ['loc' => route('pages.about'), 'priority' => '0.6'],
-            ['loc' => route('pages.contact'), 'priority' => '0.5'],
-            ['loc' => route('pages.newsletter'), 'priority' => '0.6'],
-            ['loc' => route('market.skills'), 'priority' => '0.8'],
-            ['loc' => route('market.directory'), 'priority' => '0.8'],
-        ];
+        $ttl = app()->runningUnitTests() ? now()->subSecond() : now()->addMinutes(30);
 
-        foreach (Listing::query()->published()->get() as $listing) {
-            $urls[] = [
-                'loc' => route('listings.show', $listing),
-                'priority' => '0.7',
-                'lastmod' => $listing->updated_at->toAtomString(),
+        $xml = Cache::remember('triqflow.sitemap.xml', $ttl, function (): string {
+            $urls = [
+                ['loc' => route('home'), 'priority' => '1.0'],
+                ['loc' => route('sections.show', 'ai-news'), 'priority' => '0.9'],
+                ['loc' => route('sections.show', 'ai-agents'), 'priority' => '0.9'],
+                ['loc' => route('sections.show', 'automation'), 'priority' => '0.9'],
+                ['loc' => route('sections.show', 'developer-tools'), 'priority' => '0.9'],
+                ['loc' => route('sections.show', 'tutorials'), 'priority' => '0.9'],
+                ['loc' => route('sections.show', 'research'), 'priority' => '0.9'],
+                ['loc' => route('pages.resources'), 'priority' => '0.8'],
+                ['loc' => route('authors.index'), 'priority' => '0.7'],
+                ['loc' => route('pages.about'), 'priority' => '0.6'],
+                ['loc' => route('pages.newsletter'), 'priority' => '0.6'],
+                ['loc' => route('market.skills'), 'priority' => '0.8'],
+                ['loc' => route('market.directory'), 'priority' => '0.8'],
             ];
-        }
 
-        foreach (Post::query()->published()->get() as $post) {
-            $urls[] = [
-                'loc' => $post->url(),
-                'priority' => '0.8',
-                'lastmod' => ($post->last_reviewed_at ?? $post->published_at ?? $post->updated_at)->toAtomString(),
-            ];
-        }
+            foreach (Listing::query()->published()->get() as $listing) {
+                $urls[] = [
+                    'loc' => route('listings.show', $listing),
+                    'priority' => '0.7',
+                    'lastmod' => $listing->updated_at->toAtomString(),
+                ];
+            }
 
-        foreach (User::query()->whereNotNull('slug')->whereHas('posts', fn ($q) => $q->published())->get() as $author) {
-            $urls[] = [
-                'loc' => route('authors.show', $author),
-                'priority' => '0.6',
-            ];
-        }
+            foreach (Post::query()->published()->get() as $post) {
+                $urls[] = [
+                    'loc' => $post->url(),
+                    'priority' => '0.8',
+                    'lastmod' => ($post->last_reviewed_at ?? $post->published_at ?? $post->updated_at)->toAtomString(),
+                ];
+            }
 
-        foreach (Category::query()->orderBy('sort_order')->get() as $category) {
-            $urls[] = [
-                'loc' => route('market.index', ['category' => $category->slug]),
-                'priority' => '0.6',
-            ];
-        }
+            foreach (User::query()->whereNotNull('slug')->whereHas('posts', fn ($q) => $q->published())->get() as $author) {
+                $urls[] = [
+                    'loc' => route('authors.show', $author),
+                    'priority' => '0.6',
+                ];
+            }
 
-        $xml = '<?xml version="1.0" encoding="UTF-8"?>'
-            .'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-            .collect($urls)->map(function (array $url): string {
-                $parts = '<loc>'.e($url['loc']).'</loc>';
+            return '<?xml version="1.0" encoding="UTF-8"?>'
+                .'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                .collect($urls)->map(function (array $url): string {
+                    $parts = '<loc>'.e($url['loc']).'</loc>';
 
-                if (isset($url['lastmod'])) {
-                    $parts .= '<lastmod>'.$url['lastmod'].'</lastmod>';
-                }
+                    if (isset($url['lastmod'])) {
+                        $parts .= '<lastmod>'.$url['lastmod'].'</lastmod>';
+                    }
 
-                return '<url>'.$parts.'<priority>'.$url['priority'].'</priority></url>';
-            })->implode('')
-            .'</urlset>';
+                    return '<url>'.$parts.'<priority>'.$url['priority'].'</priority></url>';
+                })->implode('')
+                .'</urlset>';
+        });
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=utf-8']);
     }

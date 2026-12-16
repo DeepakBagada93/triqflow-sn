@@ -2,6 +2,9 @@
 
 @section('title', $meta['title'].' — TriqFlow')
 @section('meta_description', $meta['deck'])
+@if (request()->hasAny(['q', 'category', 'tech', 'type', 'sort', 'page']))
+    @section('robots', 'noindex, follow')
+@endif
 @section('canonical', match ($surface) {
     'mcp' => route('sections.show', 'developer-tools'),
     'agents' => route('sections.show', 'ai-agents'),
@@ -176,6 +179,44 @@
 
             <div class="mt-12 border-t border-rule pt-6">
                 {{ $listings->links() }}
+            </div>
+        @endif
+
+        @if ($surface === 'skills')
+            <div class="mt-14 grid gap-8 border-t border-rule pt-10 lg:grid-cols-2">
+                <div>
+                    <p class="kicker text-accent">How Skills &amp; Rules Are Verified</p>
+                    <h2 class="mt-2 font-display text-3xl leading-tight">Tested on real Laravel, Next.js &amp; Python repositories</h2>
+                    <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+                        Every Claude Code rule, Cursor <code class="font-mono text-xs">SKILL.md</code>, and security hook in this shelf is audited against active codebases for deterministic behaviour, zero credential leakage, and minimal token overhead.
+                    </p>
+                </div>
+                <div class="border border-rule bg-paper-deep p-6 text-sm text-ink-soft">
+                    <p class="kicker text-ink">Installation Checklist</p>
+                    <ul class="mt-3 space-y-2">
+                        <li>&bull; Review the allowed tool scopes and read-only guardrails before enabling hooks.</li>
+                        <li>&bull; Pin project-level rules in <code class="font-mono text-xs">.agents/skills/</code> or <code class="font-mono text-xs">CLAUDE.md</code> rather than global overrides.</li>
+                        <li>&bull; Pair coding rules with our <a href="{{ route('sections.show', 'developer-tools') }}" class="underline hover:text-accent">Developer Tools benchmarks</a>.</li>
+                    </ul>
+                </div>
+            </div>
+        @elseif ($surface === 'directory')
+            <div class="mt-14 grid gap-8 border-t border-rule pt-10 lg:grid-cols-2">
+                <div>
+                    <p class="kicker text-accent">Open Directory Standard</p>
+                    <h2 class="mt-2 font-display text-3xl leading-tight">Self-hostable workflows &amp; MCP servers with zero paywall</h2>
+                    <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+                        Every free-directory listing ships with an explicit setup guide, environment variable manifest, failure-mode notes, and honest unit-economics so engineering teams can deploy without vendor lock-in.
+                    </p>
+                </div>
+                <div class="border border-rule bg-paper-deep p-6 text-sm text-ink-soft">
+                    <p class="kicker text-ink">Explore Related Surfaces</p>
+                    <ul class="mt-3 space-y-2">
+                        <li>&bull; Looking for downloadable article blueprints? Visit the <a href="{{ route('pages.resources') }}" class="underline hover:text-accent">Resources Hub</a>.</li>
+                        <li>&bull; Want IDE-specific agent instructions? Browse <a href="{{ route('market.skills') }}" class="underline hover:text-accent">Skills &amp; Rules</a>.</li>
+                        <li>&bull; Built an open-source MCP server or n8n kit? <a href="{{ route('submissions.create') }}" class="underline hover:text-accent">Submit it for review</a>.</li>
+                    </ul>
+                </div>
             </div>
         @endif
     </section>

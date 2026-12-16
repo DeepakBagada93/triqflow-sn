@@ -51,23 +51,58 @@
         </section>
     @endif
 
-    <section class="shell py-12">
+    <section class="shell border-b border-rule py-12">
         <div class="flex items-end justify-between border-b border-rule pb-4">
-            <h2 class="kicker text-muted">Curated Free &amp; Freemium Directory</h2>
-            <a href="{{ route('market.directory') }}" class="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink hover:text-accent">View all &rarr;</a>
+            <div>
+                <p class="kicker text-accent">Engineering Runbooks</p>
+                <h2 class="mt-1 font-display text-3xl tracking-[-0.02em]">Production Teardowns &amp; Checklists</h2>
+            </div>
+            <a href="{{ route('sections.show', 'tutorials') }}" class="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink hover:text-accent">All tutorials &rarr;</a>
         </div>
 
         <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            @foreach ($freeListings as $listing)
-                <a href="{{ route('listings.show', $listing) }}" class="group flex flex-col justify-between border border-rule bg-white p-6 transition hover:border-ink">
+            @foreach ($blueprints as $post)
+                <article class="flex flex-col justify-between border border-rule bg-white p-6 transition hover:border-ink">
                     <div>
-                        <p class="kicker text-muted">{{ $listing->category?->name ?? 'Free Tool' }}</p>
-                        <h3 class="mt-2 font-display text-2xl group-hover:text-accent">{{ $listing->title }}</h3>
-                        <p class="mt-2 text-sm text-ink-soft">{{ $listing->tagline }}</p>
+                        <div class="flex items-center justify-between gap-2 kicker text-muted">
+                            <span class="text-accent">{{ $post->sectionLabel() }}</span>
+                            <span>{{ $post->read_minutes }} min</span>
+                        </div>
+                        <h3 class="mt-3 font-display text-2xl leading-tight">
+                            <a href="{{ $post->url() }}" class="hover:text-accent">{{ $post->title }}</a>
+                        </h3>
+                        @if ($post->deck)
+                            <p class="mt-2 text-sm leading-relaxed text-ink-soft">{{ $post->deck }}</p>
+                        @endif
                     </div>
-                    <p class="mt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Open resource &rarr;</p>
-                </a>
+                    <a href="{{ $post->url() }}" class="mt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink hover:text-accent">Read blueprint &rarr;</a>
+                </article>
             @endforeach
+        </div>
+    </section>
+
+    <section class="shell py-12">
+        <div class="grid gap-6 md:grid-cols-3">
+            <a href="{{ route('market.directory') }}" class="group border border-rule bg-paper-deep p-6 transition hover:border-ink">
+                <p class="kicker text-accent">Open Catalogue &middot; {{ $directoryCount }} Tools</p>
+                <h2 class="mt-2 font-display text-2xl group-hover:text-accent">Free Directory</h2>
+                <p class="mt-2 text-sm leading-relaxed text-ink-soft">Self-hosted n8n workflows, MCP servers, and agent starter kits with full setup guides and cost-per-run notes.</p>
+                <p class="mt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink">Browse free directory &rarr;</p>
+            </a>
+
+            <a href="{{ route('market.skills') }}" class="group border border-rule bg-paper-deep p-6 transition hover:border-ink">
+                <p class="kicker text-accent">Coding Agents &middot; {{ $skillsCount }} Packs</p>
+                <h2 class="mt-2 font-display text-2xl group-hover:text-accent">Skills &amp; Rules</h2>
+                <p class="mt-2 text-sm leading-relaxed text-ink-soft">Drop-in Claude Rules, Cursor SKILL.md packs, and security hooks tested against production repositories.</p>
+                <p class="mt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink">Browse skills &amp; rules &rarr;</p>
+            </a>
+
+            <a href="{{ route('submissions.create') }}" class="group border border-rule bg-paper-deep p-6 transition hover:border-ink">
+                <p class="kicker text-accent">Community Desk</p>
+                <h2 class="mt-2 font-display text-2xl group-hover:text-accent">Submit a Blueprint</h2>
+                <p class="mt-2 text-sm leading-relaxed text-ink-soft">Built a reliable MCP server, n8n dead-letter kit, or agent skill? Submit it for editorial review and listing.</p>
+                <p class="mt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink">Submit tool &rarr;</p>
+            </a>
         </div>
     </section>
 @endsection

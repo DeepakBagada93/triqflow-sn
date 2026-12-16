@@ -67,10 +67,19 @@ class SectionController extends Controller
         $kind = (string) $request->string('kind');
         $search = trim((string) $request->string('q'));
 
+        $featured = Post::query()
+            ->with(['author', 'listing'])
+            ->published()
+            ->inSection($section)
+            ->orderByDesc('is_featured')
+            ->latestFirst()
+            ->first();
+
         $posts = Post::query()
             ->with(['author', 'listing'])
             ->published()
             ->inSection($section)
+            ->when($kind === '' && $search === '' && $featured !== null, fn (Builder $q): Builder => $q->whereKeyNot($featured->getKey()))
             ->when($kind !== '', fn (Builder $q): Builder => $q->ofKind($kind))
             ->when($search !== '', function (Builder $q) use ($search): void {
                 $q->where(fn (Builder $inner) => $inner
@@ -81,14 +90,6 @@ class SectionController extends Controller
             ->latestFirst()
             ->paginate(9)
             ->withQueryString();
-
-        $featured = Post::query()
-            ->with(['author', 'listing'])
-            ->published()
-            ->inSection($section)
-            ->orderByDesc('is_featured')
-            ->latestFirst()
-            ->first();
 
         $listings = collect();
         if ($meta['listing_surface'] !== null) {

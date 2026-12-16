@@ -4,6 +4,29 @@
 @section('meta_description', 'TriqFlow — Discover. Build. Automate. Learn about our mission, 5 content pillars, primary-source policy, and editorial verification standards.')
 @section('canonical', route('pages.about'))
 
+@section('schema')
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'AboutPage',
+            'name' => 'About & Editorial Standards — TriqFlow',
+            'url' => route('pages.about'),
+            'mainEntity' => [
+                '@type' => 'Organization',
+                'name' => 'TriqFlow',
+                'url' => route('home'),
+                'slogan' => 'Discover. Build. Automate.',
+                'founder' => [
+                    '@type' => 'Person',
+                    'name' => 'Deepak Bagada',
+                    'url' => 'https://deepakbagada.in/',
+                    'sameAs' => ['https://deepakbagada.in/', 'https://saasnext.in/'],
+                ],
+            ],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+@endsection
+
 @section('content')
     <section class="border-b border-rule py-12 lg:py-16">
         <div class="shell max-w-4xl">
@@ -59,6 +82,16 @@
                             Workflows, MCP servers, and agent packs in our directory are inspected for real error handling, cost visibility, and production readiness.
                         </p>
                     </div>
+                </div>
+
+                <div class="border-t border-rule pt-8">
+                    <h2 class="font-display text-3xl tracking-[-0.02em]">Editorial Leadership &amp; Engineering Provenance</h2>
+                    <p class="mt-3 text-base leading-relaxed text-ink-soft">
+                        TriqFlow is led by <a href="https://deepakbagada.in/" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">Deepak Bagada</a> (AI Agent Architect, Full-Stack Web Developer, and Founder of <a href="https://saasnext.in/" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">Topclues Solutions / SaaS Next</a>). Every guide, teardown, and workflow blueprint is grounded in production systems built with Laravel, Next.js, n8n, LangGraph, and the Model Context Protocol.
+                    </p>
+                    <p class="mt-3 text-base leading-relaxed text-ink-soft">
+                        Unlike generic AI aggregators, we never publish unverified benchmarks or scraped listicles. When we compare inference providers, agent SDKs, or MCP servers, we document the exact model versions, retry policies, and failure modes observed in testing—and we state clearly who should not use a given tool.
+                    </p>
                 </div>
             </div>
 

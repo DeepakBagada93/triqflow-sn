@@ -11,6 +11,9 @@
 
         <title>@yield('title', 'TriqFlow — Discover. Build. Automate.')</title>
         <meta name="description" content="@yield('meta_description', 'TriqFlow is a global AI intelligence and automation engineering platform connecting AI knowledge with practical implementation — AI news, agents, workflows, developer tools, tutorials, and research.')">
+        @hasSection('robots')
+            <meta name="robots" content="@yield('robots')">
+        @endif
         <link rel="canonical" href="@yield('canonical', url()->current())">
 
         <link rel="alternate" type="application/rss+xml" title="TriqFlow — Discover. Build. Automate." href="{{ route('feed') }}">

@@ -122,6 +122,25 @@
                     </a>
                 </div>
             </div>
+
+            @if (isset($recentDispatches) && $recentDispatches->isNotEmpty())
+                <div class="mt-12 border-t border-rule pt-10">
+                    <p class="kicker text-muted">Recent Dispatches Covered in the Briefing</p>
+                    <div class="mt-6 grid gap-6 md:grid-cols-2">
+                        @foreach ($recentDispatches as $dispatch)
+                            <article class="border border-rule bg-white p-5">
+                                <p class="kicker text-accent">{{ $dispatch->sectionLabel() }} &middot; {{ $dispatch->read_minutes }} min read</p>
+                                <h3 class="mt-2 font-display text-xl leading-snug">
+                                    <a href="{{ $dispatch->url() }}" class="hover:text-accent">{{ $dispatch->title }}</a>
+                                </h3>
+                                @if ($dispatch->deck)
+                                    <p class="mt-2 text-sm text-ink-soft">{{ $dispatch->deck }}</p>
+                                @endif
+                            </article>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
         </div>
     </section>
 

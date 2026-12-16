@@ -2,6 +2,9 @@
 
 @section('title', $meta['title'].' — TriqFlow')
 @section('meta_description', $meta['description'])
+@if (request()->hasAny(['kind', 'q', 'page']))
+    @section('robots', 'noindex, follow')
+@endif
 @section('canonical', route('sections.show', $section))
 
 @section('schema')
@@ -110,7 +113,7 @@
             </form>
         </div>
 
-        @if ($posts->isEmpty())
+        @if ($posts->isEmpty() && ($filters['kind'] !== '' || $filters['q'] !== '' || $featured === null))
             <div class="mt-10 border border-rule bg-white p-10 text-center">
                 <p class="kicker text-muted">No articles yet in this filter</p>
                 <p class="mt-2 font-display text-2xl">Explore all sections or reset your filter.</p>
@@ -118,7 +121,7 @@
                     Reset filters
                 </a>
             </div>
-        @else
+        @elseif ($posts->isNotEmpty())
             <div class="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($posts as $post)
                     <article class="flex flex-col justify-between border border-rule bg-white p-6 transition hover:border-ink">

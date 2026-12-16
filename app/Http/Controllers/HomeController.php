@@ -50,7 +50,7 @@ class HomeController extends Controller
             ->with(['author', 'listing'])
             ->published()
             ->latestFirst()
-            ->limit(3)
+            ->limit(8)
             ->get();
 
         $wire = Post::query()

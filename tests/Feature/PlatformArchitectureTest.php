@@ -166,7 +166,13 @@ class PlatformArchitectureTest extends TestCase
             ->assertSee(route('sections.show', 'research'), false)
             ->assertSee(route('pages.resources'), false)
             ->assertSee(route('authors.show', $author), false)
-            ->assertSee($post->url(), false);
+            ->assertSee($post->url(), false)
+            ->assertDontSee('?category=', false)
+            ->assertDontSee(route('pages.contact'), false);
+
+        $this->get('/market?category=ai-agent-packs')
+            ->assertOk()
+            ->assertSee('<meta name="robots" content="noindex, follow">', false);
 
         $this->get('/llms.txt')
             ->assertOk()
