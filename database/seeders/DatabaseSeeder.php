@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
                 'password' => Hash::make('password'),
                 'role' => 'admin',
                 'editorial_role' => 'Founder & Editor-in-Chief',
-                'bio' => 'Founder & Editor-in-Chief at TriqFlow and Topclues Solutions.',
+                'bio' => 'Founder & Editor-in-Chief at TriqFlow and SaaSNext.',
                 'website_url' => 'https://deepakbagada.in/',
             ]
         );
@@ -36,7 +36,7 @@ class DatabaseSeeder extends Seeder
                 'password' => Hash::make('password'),
                 'role' => 'admin',
                 'editorial_role' => 'Founder & AI Architect',
-                'bio' => 'Founder of SaaS Next & Topclues Solutions. Building production AI agents and automation systems.',
+                'bio' => 'Founder of SaaSNext (saasnext.in). Building production AI agents and automation systems.',
                 'website_url' => 'https://saasnext.in/',
             ]
         );

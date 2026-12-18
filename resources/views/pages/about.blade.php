@@ -87,7 +87,7 @@
                 <div class="border-t border-rule pt-8">
                     <h2 class="font-display text-3xl tracking-[-0.02em]">Editorial Leadership &amp; Engineering Provenance</h2>
                     <p class="mt-3 text-base leading-relaxed text-ink-soft">
-                        TriqFlow is led by <a href="https://deepakbagada.in/" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">Deepak Bagada</a> (AI Agent Architect, Full-Stack Web Developer, and Founder of <a href="https://saasnext.in/" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">Topclues Solutions / SaaS Next</a>). Every guide, teardown, and workflow blueprint is grounded in production systems built with Laravel, Next.js, n8n, LangGraph, and the Model Context Protocol.
+                        TriqFlow is led by <a href="https://deepakbagada.in/" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">Deepak Bagada</a> (AI Agent Architect, Full-Stack Web Developer, and Founder of <a href="https://saasnext.in/" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">SaaSNext</a>). Every guide, teardown, and workflow blueprint is grounded in production systems built with Laravel, Next.js, n8n, LangGraph, and the Model Context Protocol.
                     </p>
                     <p class="mt-3 text-base leading-relaxed text-ink-soft">
                         Unlike generic AI aggregators, we never publish unverified benchmarks or scraped listicles. When we compare inference providers, agent SDKs, or MCP servers, we document the exact model versions, retry policies, and failure modes observed in testing—and we state clearly who should not use a given tool.

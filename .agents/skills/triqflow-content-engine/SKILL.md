@@ -6,7 +6,7 @@ description: End-to-end content creation, Deepak Bagada high-E-E-A-T authorship,
 # TriqFlow Content, High-E-E-A-T, Dwell-Time & Indexing Engine
 
 > **Brand:** TriqFlow — **Discover. Build. Automate.**
-> **Lead Author & Editor-in-Chief:** **Deepak Bagada** ([deepakbagada.in](https://deepakbagada.in/)) — AI Agent Architect, Full-Stack Web Developer & Automation Engineer, Founder of Topclues Solutions / SaaS Next.
+> **Lead Author & Editor-in-Chief:** **Deepak Bagada** ([deepakbagada.in](https://deepakbagada.in/)) — AI Agent Architect, Full-Stack Web Developer & Automation Engineer, Founder of [SaaSNext](https://saasnext.in/).
 
 TriqFlow is a global AI intelligence and automation engineering platform connecting AI knowledge with practical implementation. Every piece of content must justify its crawl and reader attention: **primary-source verified, hands-on tested, and engineered to hold reader dwell time.**
 
@@ -179,12 +179,16 @@ Every piece of generated content and route change **must** comply with TriqFlow'
    - Declare `Sitemap: https://triqflow.com/sitemap.xml`.
 2. **Keep `/sitemap.xml` Strictly Clean (`PageController@sitemap`)**
    - Include ONLY `status = 'published'` records (`scopePublished()`). Never include `draft`, `pending_review`, `archived`, or future-scheduled items.
-   - Never include paginated `?page=`, `?sort=`, `?q=`, or multi-filter URLs in `sitemap.xml`.
+   - Never include paginated `?page=`, `?sort=`, `?q=`, `/market?category=*` filter URLs, or low-value utility pages like `/contact` in `sitemap.xml`.
+   - Cache `sitemap.xml` (and clear via `php artisan optimize:clear` on publish) so response time stays fast.
+   - Emit `<meta name="robots" content="noindex, follow">` on filtered/paginated views (`listings/index.blade.php`, `sections/show.blade.php`) when query parameters are active.
    - Set `<lastmod>` from real content timestamps (`last_reviewed_at` / `published_at` / `updated_at`) — never fake-touch timestamps.
-3. **Eliminate Thin & Orphan Pages**
+3. **Eliminate Thin, Duplicate & Orphan Pages**
    - Never publish `< 600`-word thin posts or listings missing `description` + `setup_guide`.
-   - Every published article must be reachable within 2 clicks from `/` or its `/{section}` hub and cross-linked from at least one sibling article or listing.
-4. **Prevent Soft-404s & Redirect Chains**
+   - Every published article must be reachable within 2 clicks from `/` (keep `/` dispatches linking 6–8+ recent articles) or its `/{section}` hub and cross-linked from at least one sibling article or listing.
+   - Never duplicate the `$featured` post in the `$posts` grid on `/{section}` hubs, and never duplicate `/free-directory` listing grids on `/resources`.
+4. **Prevent Soft-404s, Host Duplicates & Redirect Chains**
+   - Enforce a `301` redirect from `www.triqflow.com` to apex `https://triqflow.com/` in `public/.htaccess`.
    - Unpublished `Post` or `Listing` slugs must return `404`, not `200` empty shells.
    - Internal links must point directly to final canonical `/{section}/{slug}` URLs (never `/news/{slug}`, `/workflows`, `/mcp-directory`, or `/subscribe`, which `301` redirect).
    - Accessing a post under a mismatched `/{section}/{slug}` must `301` redirect to its canonical `$post->url()`.
@@ -247,8 +251,9 @@ Never bulk-dump dozens of new URLs at once — sudden velocity spikes on a new d
 
 | GSC Status | Root Cause | Prevention & Immediate Fix |
 |---|---|---|
-| **`Discovered - currently not indexed`** | Too many URLs added to `sitemap.xml` at once, or weak internal links from `/` & section hubs. | Enforce Phase 0–3 velocity caps; keep `/submit` entries in `pending_review` until approved; add direct internal links from `/` and top-crawled hubs; verify `< 200ms` response. |
+| **`Discovered - currently not indexed`** | Too many URLs or non-canonical filter URLs (`/market?category=*`) in `sitemap.xml`, or weak internal links from `/` & section hubs. | Enforce Phase 0–3 velocity caps; exclude `/market?category=*` and `/contact` from `sitemap.xml`; add `noindex, follow` on filtered/paginated views; link latest 8 dispatches from `/`; keep `/submit` entries in `pending_review`. |
 | **`Crawled - currently not indexed`** | Thin copy, generic AI phrasing, keyword cannibalization, or lack of unique value vs. SERPs. | Enforce **at least 1,500 words (1,500–1,800)**, 1+ comparison table, 1+ runnable code/JSON block, 2–4 primary `sources`, and Deepak Bagada E-E-A-T depth. If stuck `> 21 days`, upgrade with original data or `301`-consolidate into a stronger pillar guide. |
+| **`Duplicate, Google chose different canonical than user`** | `www` host serving `200 OK`, overlapping directory grids (`/resources` vs `/free-directory`), duplicated `$featured` card on 1-post hubs, or thin utility pages (`/about`, `/newsletter`). | Enforce `301` `www` -> apex redirect in `public/.htaccess`; keep `/resources` focused on attachments & runbooks; exclude `$featured` from `$posts` on section hubs; enrich `/about` and `/newsletter` with unique E-E-A-T copy, archive links, and JSON-LD. |
 
 ### Emergency Brake Rule (Zero-Index-Loss Guardrail)
 If GSC shows a sudden drop in indexed pages or a spike in `Crawled - currently not indexed` / `Discovered - currently not indexed`:

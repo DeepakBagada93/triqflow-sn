@@ -63,7 +63,7 @@
             <p>
                 &copy; {{ date('Y') }} TriqFlow &mdash; Discover. Build. Automate.
                 Built with
-                <a href="https://saasnext.in/" target="_blank" rel="noopener noreferrer" class="text-paper/75 underline decoration-paper/30 underline-offset-4 transition hover:text-white">Topclues Solutions</a>
+                <a href="https://saasnext.in/" target="_blank" rel="noopener noreferrer" class="text-paper/75 underline decoration-paper/30 underline-offset-4 transition hover:text-white">SaaSNext</a>
                 &amp;
                 <a href="https://deepakbagada.in/" target="_blank" rel="noopener noreferrer" class="text-paper/75 underline decoration-paper/30 underline-offset-4 transition hover:text-white">Deepak Bagada</a>.
             </p>
