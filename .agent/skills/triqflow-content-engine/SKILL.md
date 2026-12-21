@@ -30,11 +30,11 @@ Every weekly cycle must feed the 5 core pillars (plus cross-pillar `tutorials`):
   ```bash
   ssh -i ~/.ssh/triqflow_hostinger_ed25519 -p 65002 u775719140@86.38.243.124 "cd domains/triqflow.com/app && php artisan tinker --execute '...'"
   ```
-- **Mandatory Pre-Flight Deduplication & Calendar Check (`.agents/MEMORY.md` + Live DB):**
-  1. Read [.agents/MEMORY.md](file:///Users/deepakbagada/triqflow/.agents/MEMORY.md) first to review all published, scheduled, and deferred topics across **both** `posts` and `listings`.
+- **Mandatory Pre-Flight Deduplication & Calendar Check (`.agent/MEMORY.md` + Live DB):**
+  1. Read [.agent/MEMORY.md](file:///Users/deepakbagada/triqflow/.agent/MEMORY.md) first to review all published, scheduled, and deferred topics across **both** `posts` and `listings`.
   2. Query existing `posts` (`slug`, `title`, `pillar`, `published_at`) and `listings` (`slug`, `title`, `published_at`) **directly on live production** to prevent duplicate slugs, repeating angles, or keyword cannibalization.
   3. Check the **Unified Crawl & Indexing Budget** (Phase 0–3 in Section 8) across combined `Post` + `Listing` URLs before assigning a `published_at` slot—never exceed the daily/weekly `sitemap.xml` cap.
-  4. Immediately after saving a new or scheduled `Post` to live MySQL, append it to [.agents/MEMORY.md](file:///Users/deepakbagada/triqflow/.agents/MEMORY.md).
+  4. Immediately after saving a new or scheduled `Post` to live MySQL, append it to [.agent/MEMORY.md](file:///Users/deepakbagada/triqflow/.agent/MEMORY.md).
 
 ### Stage 0 — Trending & High-CTR Topic Discovery (Mandatory Before Writing)
 Every article or free digital product must target **active, high-trending, high-search-demand topics**—never generic evergreen filler:
@@ -74,7 +74,7 @@ Required fields for every `Post`:
 
 ### Listing Editorial Copy (`App\Models\Listing` -> `/p/{slug}`)
 Whether it is an **AI Agent**, **n8n/Make Workflow**, **MCP Server**, or **Skill/Rule Pack**, every listing must carry detailed, high-E-E-A-T, practitioner-grade copy (never a short 2-line stub):
-- **Rollout Model:** Launch with **free** skills, workflows, and agent packs (`listing_type = 'free_directory'`, `price = 0`) to build traffic, backlinks, and `/newsletter` subscribers; introduce `paid_product` packs in a later phase. Use [.agents/skills/triqflow-digital-product-studio/SKILL.md](file:///Users/deepakbagada/triqflow/.agents/skills/triqflow-digital-product-studio/SKILL.md) to build, ZIP, and document deliverables.
+- **Rollout Model:** Launch with **free** skills, workflows, and agent packs (`listing_type = 'free_directory'`, `price = 0`) to build traffic, backlinks, and `/newsletter` subscribers; introduce `paid_product` packs in a later phase. Use [.agent/skills/triqflow-digital-product-studio/SKILL.md](file:///Users/deepakbagada/triqflow/.agent/skills/triqflow-digital-product-studio/SKILL.md) to build, ZIP, and document deliverables.
 - `tagline`: One-line concrete outcome (what it automates + stack).
 - `description`: Detailed engineering breakdown (minimum 250+ words) covering system architecture, exact inputs/outputs, failure-mode & retry handling, rate-limit behavior, and real-world use cases.
 - `setup_guide`: Complete, copy-pasteable environment variables, database/credential setup, import/install commands, and smoke-test verification steps.
@@ -208,7 +208,7 @@ Execute this sequence one-by-one for every new or materially updated `Post` or `
 2. **Publish & Schedule Directly in Live Production MySQL**
    - Set `status = 'published'` and `published_at <= now()` (or a future UTC `published_at` for scheduled posts; `03:30:00 UTC` = `09:00:00 IST`).
    - **Write directly to live production MySQL (`u775719140_triqflow`) — never to a local database:** Create, schedule, or update `Post` and `Listing` records directly on Hostinger via SSH (`ssh -i ~/.ssh/triqflow_hostinger_ed25519 -p 65002 u775719140@86.38.243.124`, `cd domains/triqflow.com/app`) using `php artisan tinker`, or via `/admin` Filament. Note: the author foreign key column in `posts` is `user_id` (not `author_id`).
-   - Commit and push any new `public/images/posts/<slug>.*` thumbnails to `main` so GitHub Actions deploys them, run `php artisan optimize:clear` on production over SSH after DB updates, and **update [.agents/MEMORY.md](file:///Users/deepakbagada/triqflow/.agents/skills/../MEMORY.md)** with the new live/scheduled entry.
+   - Commit and push any new `public/images/posts/<slug>.*` thumbnails to `main` so GitHub Actions deploys them, run `php artisan optimize:clear` on production over SSH after DB updates, and **update [.agent/MEMORY.md](file:///Users/deepakbagada/triqflow/.agent/skills/../MEMORY.md)** with the new live/scheduled entry.
 3. **Live Endpoint Verification (`https://triqflow.com`)**
    - Confirm HTTP `200` on `https://triqflow.com/{section}/{slug}` (or `/p/{slug}`) for published posts, and HTTP `404` for future scheduled posts.
    - Confirm HTTP `200` on the cover image (`https://triqflow.com/images/posts/{slug}.*`) and HTTP `200` (`Content-Type: image/png`) on `/og/post/{slug}.png` (or `/og/listing/{slug}.png`).

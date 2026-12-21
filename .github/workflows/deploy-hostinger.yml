@@ -107,7 +107,7 @@ jobs:
             -e "ssh -i ~/.ssh/deploy_key -p ${{ secrets.HOSTINGER_SSH_PORT || 65002 }}" \
             --exclude='.git' \
             --exclude='.github' \
-            --exclude='.agents' \
+            --exclude='.agent' \
             --exclude='.env' \
             --exclude='database/database.sqlite' \
             --exclude='node_modules' \
