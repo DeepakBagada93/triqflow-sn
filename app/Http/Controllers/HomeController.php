@@ -17,10 +17,35 @@ class HomeController extends Controller
      */
     public function __invoke(): View
     {
-        $featured = $this->publishedListings()
-            ->orderByDesc('is_featured')
-            ->orderByDesc('upvotes_count')
+        $latestPost = Post::query()
+            ->with(['author', 'listing'])
+            ->published()
+            ->orderByRaw('COALESCE(published_at, created_at) DESC')
+            ->orderByDesc('id')
             ->first();
+
+        $latestListing = $this->publishedListings()
+            ->orderByRaw('COALESCE(published_at, created_at) DESC')
+            ->orderByDesc('id')
+            ->first();
+
+        $heroPost = null;
+        $featured = null;
+
+        if ($latestPost && $latestListing) {
+            $postTimestamp = ($latestPost->published_at ?? $latestPost->created_at)?->getTimestamp() ?? 0;
+            $listingTimestamp = ($latestListing->published_at ?? $latestListing->created_at)?->getTimestamp() ?? 0;
+
+            if ($postTimestamp >= $listingTimestamp) {
+                $heroPost = $latestPost;
+            } else {
+                $featured = $latestListing;
+            }
+        } elseif ($latestPost) {
+            $heroPost = $latestPost;
+        } else {
+            $featured = $latestListing;
+        }
 
         $popular = $this->publishedListings()
             ->when($featured, fn (Builder $query): Builder => $query->whereKeyNot($featured->getKey()))
@@ -42,20 +67,23 @@ class HomeController extends Controller
 
         $latest = $this->publishedListings()
             ->when($featured, fn (Builder $query): Builder => $query->whereKeyNot($featured->getKey()))
-            ->latest()
+            ->orderByRaw('COALESCE(published_at, created_at) DESC')
+            ->orderByDesc('id')
             ->limit(3)
             ->get();
 
         $dispatches = Post::query()
             ->with(['author', 'listing'])
             ->published()
-            ->latestFirst()
+            ->orderByRaw('COALESCE(published_at, created_at) DESC')
+            ->orderByDesc('id')
             ->limit(8)
             ->get();
 
         $wire = Post::query()
             ->published()
-            ->latestFirst()
+            ->orderByRaw('COALESCE(published_at, created_at) DESC')
+            ->orderByDesc('id')
             ->limit(6)
             ->pluck('title');
 
@@ -72,6 +100,7 @@ class HomeController extends Controller
         ];
 
         return view('home', compact(
+            'heroPost',
             'featured',
             'popular',
             'paidListings',

@@ -38,7 +38,54 @@
     {{-- Cover story + most popular --}}
     <section class="shell grid gap-10 py-10 lg:grid-cols-12 lg:gap-0 lg:py-14">
         <div class="min-w-0 lg:col-span-8 lg:pr-10">
-            @if ($featured)
+            @if ($heroPost)
+                <article>
+                    <a href="{{ $heroPost->url() }}" class="group block overflow-hidden border border-rule bg-paper-deep">
+                        <img
+                            src="{{ $heroPost->coverImageUrl() }}"
+                            alt="{{ $heroPost->cover_image_alt ?? $heroPost->title }}"
+                            class="aspect-[16/10] w-full object-cover transition duration-500 ease-out group-hover:scale-[1.02]"
+                            loading="eager"
+                            fetchpriority="high"
+                        >
+                    </a>
+
+                    <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 kicker">
+                        <span class="bg-accent-soft px-2 py-1 text-accent">
+                            {{ $heroPost->kicker ?: 'Latest dispatch' }}
+                        </span>
+                        <span class="text-muted">{{ $heroPost->sectionLabel() }}</span>
+                        <span class="text-rule" aria-hidden="true">/</span>
+                        <span class="text-muted">{{ ($heroPost->published_at ?? $heroPost->created_at)?->format('M j, Y') }}</span>
+                    </div>
+
+                    <h1 class="mt-4 max-w-3xl font-display text-[2.6rem] leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[4.25rem]">
+                        <a href="{{ $heroPost->url() }}" class="hover:text-accent">
+                            {{ $heroPost->title }}
+                        </a>
+                    </h1>
+
+                    @if ($heroPost->deck)
+                        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
+                            {{ $heroPost->deck }}
+                        </p>
+                    @endif
+
+                    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-rule pt-5">
+                        <div>
+                            <p class="text-sm font-medium">{{ $heroPost->author?->name ?? 'TriqFlow Editorial Desk' }}</p>
+                            <p class="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-muted">
+                                {{ $heroPost->kindLabel() }} &middot; {{ $heroPost->read_minutes }} min read
+                            </p>
+                        </div>
+
+                        <a href="{{ $heroPost->url() }}" class="inline-flex items-center gap-2 bg-ink px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper transition hover:bg-accent sm:ml-auto">
+                            Read the article
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </div>
+                </article>
+            @elseif ($featured)
                 <article>
                     <a href="{{ route('listings.show', $featured) }}" class="group block overflow-hidden">
                         <x-cover :listing="$featured" label="The cover story" class="aspect-[16/10] w-full" />
@@ -50,7 +97,7 @@
                         </span>
                         <span class="text-muted">{{ $featured->category?->name }}</span>
                         <span class="text-rule" aria-hidden="true">/</span>
-                        <span class="text-muted">{{ $featured->created_at->format('M j, Y') }}</span>
+                        <span class="text-muted">{{ ($featured->published_at ?? $featured->created_at)?->format('M j, Y') }}</span>
                     </div>
 
                     <h1 class="mt-4 max-w-3xl font-display text-[2.6rem] leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[4.25rem]">
@@ -307,7 +354,7 @@
                         <span class="font-display text-2xl leading-none text-rule">
                             {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
                         </span>
-                        <span class="kicker text-[9px] text-muted">{{ $listing->created_at->diffForHumans() }}</span>
+                        <span class="kicker text-[9px] text-muted">{{ ($listing->published_at ?? $listing->created_at)?->diffForHumans() }}</span>
                     </div>
 
                     <p class="mt-4 kicker text-accent">{{ $listing->category?->name }}</p>

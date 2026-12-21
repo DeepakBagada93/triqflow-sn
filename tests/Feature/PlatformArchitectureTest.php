@@ -298,4 +298,123 @@ class PlatformArchitectureTest extends TestCase
             ->assertOk()
             ->assertHeader('Content-Disposition', 'attachment; filename="free-skill.zip"');
     }
+
+    public function test_homepage_hero_shows_latest_published_post_over_older_featured_listing(): void
+    {
+        $author = User::factory()->create([
+            'name' => 'Deepak Bagada',
+            'role' => 'admin',
+        ]);
+
+        $category = Category::create([
+            'name' => 'n8n Workflows',
+            'slug' => 'n8n-workflows',
+            'type' => 'automation',
+            'is_active' => true,
+        ]);
+
+        $olderFeaturedListing = Listing::create([
+            'user_id' => $author->id,
+            'category_id' => $category->id,
+            'title' => 'Older Featured Workflow Pack',
+            'slug' => 'older-featured-workflow-pack',
+            'tagline' => 'High upvotes but older.',
+            'description' => 'Older listing.',
+            'listing_type' => 'free_directory',
+            'price' => 0,
+            'currency' => 'INR',
+            'upvotes_count' => 999,
+            'is_featured' => true,
+            'status' => 'published',
+            'published_at' => now()->subDays(5),
+        ]);
+
+        $latestPost = Post::factory()->create([
+            'user_id' => $author->id,
+            'title' => 'Newest Published AI Dispatch',
+            'slug' => 'newest-published-ai-dispatch',
+            'deck' => 'The freshest engineering briefing on the site.',
+            'section' => 'research',
+            'pillar' => 'research',
+            'status' => 'published',
+            'published_at' => now()->subHour(),
+        ]);
+
+        Post::factory()->create([
+            'user_id' => $author->id,
+            'title' => 'Scheduled Future Dispatch',
+            'slug' => 'scheduled-future-dispatch',
+            'status' => 'published',
+            'published_at' => now()->addDay(),
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSeeInOrder(['<h1', $latestPost->title, '</h1>'], false)
+            ->assertSee($latestPost->url(), false)
+            ->assertSee('Read the article')
+            ->assertDontSee('Scheduled Future Dispatch')
+            ->assertSee($olderFeaturedListing->title);
+    }
+
+    public function test_homepage_hero_shows_latest_published_listing_when_newer_than_latest_post(): void
+    {
+        $author = User::factory()->create([
+            'name' => 'Deepak Bagada',
+            'role' => 'admin',
+        ]);
+
+        $category = Category::create([
+            'name' => 'MCP Servers',
+            'slug' => 'mcp-servers',
+            'type' => 'both',
+            'is_active' => true,
+        ]);
+
+        Listing::create([
+            'user_id' => $author->id,
+            'category_id' => $category->id,
+            'title' => 'Old Popular Featured Listing',
+            'slug' => 'old-popular-featured-listing',
+            'tagline' => 'Pinned older pack.',
+            'description' => 'Older listing.',
+            'listing_type' => 'paid_product',
+            'price' => 499,
+            'currency' => 'INR',
+            'upvotes_count' => 500,
+            'is_featured' => true,
+            'status' => 'published',
+            'published_at' => now()->subDays(10),
+        ]);
+
+        Post::factory()->create([
+            'user_id' => $author->id,
+            'title' => 'Earlier Published Dispatch',
+            'slug' => 'earlier-published-dispatch',
+            'status' => 'published',
+            'published_at' => now()->subDays(2),
+        ]);
+
+        $newestListing = Listing::create([
+            'user_id' => $author->id,
+            'category_id' => $category->id,
+            'title' => 'Brand New MCP Starter',
+            'slug' => 'brand-new-mcp-starter',
+            'tagline' => 'Just shipped today.',
+            'description' => 'Newest listing.',
+            'listing_type' => 'free_directory',
+            'price' => 0,
+            'currency' => 'INR',
+            'upvotes_count' => 1,
+            'is_featured' => false,
+            'status' => 'published',
+            'published_at' => now()->subMinutes(30),
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSeeInOrder(['<h1', $newestListing->title, '</h1>'], false)
+            ->assertSee(route('listings.show', $newestListing), false)
+            ->assertSee('Read the listing');
+    }
 }
