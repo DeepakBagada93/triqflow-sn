@@ -71,9 +71,19 @@ jobs:
             exit 1
           fi
           PORT="${SSH_PORT:-65002}"
+          echo "Testing TCP connectivity to Hostinger SSH port..."
+          if ! timeout 10 bash -c 'exec 3<>"/dev/tcp/$1/$2"' _ "$SSH_HOST" "$PORT" 2>/tmp/tcp.err; then
+            echo "ERROR: Cannot open TCP connection to HOSTINGER_SSH_HOST on HOSTINGER_SSH_PORT."
+            cat /tmp/tcp.err || true
+            echo "Hostinger SSH server is unreachable from GitHub Actions runners (firewall/IP block or outdated HOSTINGER_SSH_HOST/HOSTINGER_SSH_PORT secret)."
+            rm -f /tmp/tcp.err
+            exit 1
+          fi
+          rm -f /tmp/tcp.err
+          echo "TCP connection succeeded. Fetching ED25519 host key..."
           KEYSCAN_OK=0
           for attempt in 1 2 3; do
-            if ssh-keyscan -T 20 -p "$PORT" -H "$SSH_HOST" > ~/.ssh/known_hosts.tmp 2>/tmp/keyscan.err && [ -s ~/.ssh/known_hosts.tmp ]; then
+            if ssh-keyscan -T 15 -t ed25519 -p "$PORT" -H "$SSH_HOST" > ~/.ssh/known_hosts.tmp 2>/tmp/keyscan.err && [ -s ~/.ssh/known_hosts.tmp ]; then
               cat ~/.ssh/known_hosts.tmp >> ~/.ssh/known_hosts
               rm -f ~/.ssh/known_hosts.tmp
               KEYSCAN_OK=1
@@ -86,8 +96,7 @@ jobs:
           done
           rm -f /tmp/keyscan.err
           if [ "$KEYSCAN_OK" -ne 1 ]; then
-            echo "ERROR: ssh-keyscan failed to retrieve host keys after 3 attempts."
-            echo "Check that Hostinger SSH is enabled and HOSTINGER_SSH_HOST / HOSTINGER_SSH_PORT secrets are reachable."
+            echo "ERROR: ssh-keyscan failed to retrieve ED25519 host key after 3 attempts."
             exit 1
           fi
           chmod 600 ~/.ssh/known_hosts
