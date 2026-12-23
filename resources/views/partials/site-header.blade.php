@@ -9,15 +9,6 @@
         ['label' => 'Research', 'href' => route('sections.show', 'research'), 'active' => request()->is('research*')],
         ['label' => 'About', 'href' => route('pages.about'), 'active' => request()->routeIs('pages.about', 'pages.standards')],
     ];
-
-    $trendingLinks = [
-        ['label' => 'AI Agents', 'href' => route('sections.show', 'ai-agents')],
-        ['label' => 'n8n Automation', 'href' => route('sections.show', 'automation')],
-        ['label' => 'MCP Servers', 'href' => route('sections.show', 'developer-tools')],
-        ['label' => 'Tutorials', 'href' => route('sections.show', 'tutorials')],
-        ['label' => 'Benchmarks & Research', 'href' => route('sections.show', 'research')],
-        ['label' => 'Resources Hub', 'href' => route('pages.resources')],
-    ];
 @endphp
 
 {{-- Utility bar --}}
@@ -35,6 +26,10 @@
 
             <a href="{{ route('pages.resources') }}" class="hidden text-paper/85 transition hover:text-white md:inline">
                 Resources
+            </a>
+
+            <a href="{{ route('authors.index') }}" class="hidden text-paper/85 transition hover:text-white md:inline">
+                Authors
             </a>
 
             <a href="{{ route('pages.saved') }}" class="flex items-center gap-1.5 text-paper/85 transition hover:text-white">
@@ -113,26 +108,6 @@
 
             <a href="{{ route('pages.newsletter') }}" class="bg-ink px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper transition hover:bg-accent">
                 Newsletter
-            </a>
-        </div>
-    </div>
-
-    {{-- Trending SEO strip --}}
-    <div class="border-t border-rule/70 bg-paper-deep/70">
-        <div class="shell flex items-center gap-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em]">
-            <span class="shrink-0 text-accent">Pillars</span>
-            <nav aria-label="Trending topics" class="no-scrollbar flex min-w-0 flex-1 items-center gap-4 overflow-x-auto whitespace-nowrap text-muted">
-                @foreach ($trendingLinks as $trend)
-                    <a href="{{ $trend['href'] }}" class="shrink-0 transition hover:text-ink">
-                        {{ $trend['label'] }}
-                    </a>
-                    @if (! $loop->last)
-                        <span class="text-rule" aria-hidden="true">&middot;</span>
-                    @endif
-                @endforeach
-            </nav>
-            <a href="{{ route('authors.index') }}" class="hidden shrink-0 text-muted transition hover:text-ink md:inline">
-                Authors
             </a>
         </div>
     </div>
